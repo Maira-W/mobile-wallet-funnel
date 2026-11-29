@@ -16,6 +16,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.dates import DateFormatter, DayLocator  # noqa: E402
+from matplotlib.font_manager import FontProperties  # noqa: E402
 from matplotlib.ticker import FuncFormatter, PercentFormatter  # noqa: E402
 from scipy import stats as st  # noqa: E402
 
@@ -53,8 +54,25 @@ def _figure(width: float, height: float, title: str, ncols: int = 1, **kwargs):
     return fig, axes
 
 
-def _note(fig, text: str) -> None:
-    fig.text(0.01, -0.01, text, ha="left", va="top", fontsize=8, color=MUTED, wrap=True)
+def _note(fig, text: str, size: float = 8) -> None:
+    """A small grey note under the figure. The lines are broken here, by measuring the words, so that each stays inside the figure:
+    matplotlib's own wrap=True re-wraps against the cropped edge when the figure is saved with bbox_inches="tight", which let lines
+    run to the very edge of the image."""
+    renderer = fig.canvas.get_renderer()
+    prop = FontProperties(size=size)
+    limit = 0.97 * fig.bbox.width                          # display pixels from x = 0.01 to 0.98 of the figure
+    lines = []
+    for paragraph in text.split("\n"):
+        line = ""
+        for word in paragraph.split():
+            trial = f"{line} {word}" if line else word
+            if line and renderer.get_text_width_height_descent(trial, prop, ismath=False)[0] > limit:
+                lines.append(line)
+                line = word
+            else:
+                line = trial
+        lines.append(line)
+    fig.text(0.01, -0.01, "\n".join(lines), ha="left", va="top", fontsize=size, color=MUTED)
 
 
 def _save(fig, name: str) -> None:
@@ -389,7 +407,7 @@ def recovery() -> None:
             ax.annotate(str(len(missed)), (row.distance_se, yi + off), xytext=(5, 3), textcoords="offset points", fontsize=8, color=INK)
     ax.set_yticks(range(len(groups)), [f"{g} ({(r['group'] == g).sum()})" for g in groups][::-1])
     ax.set_xlim(-4, 4)
-    ax.set_xlabel("(estimate minus planted value) / standard error; the shaded band is where a 95% interval covers the truth")
+    ax.set_xlabel("Estimate minus planted value, in standard errors\n(inside the shaded band, the 95% interval covers the planted value)")
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", length=0)
     ax.legend(loc="upper left", fontsize=8, ncol=2, bbox_to_anchor=(0, 1.13))
