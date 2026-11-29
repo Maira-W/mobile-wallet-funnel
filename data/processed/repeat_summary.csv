@@ -1,8 +1,11 @@
 key,quantity,runs,planted,estimate_mean,estimate_sd,se_mean,coverage,flag,flag_share
-exp1_ate,Experiment 1: effect on activation within 30 days,20,0.0385457,0.0385831,0.0051804,0.00803599,1,significant,1
+exp1_ate,Experiment 1: effect on activation within 30 days,20,0.0393768,0.0395971,0.0052789,0.00806135,1,significant,1
 cnic_women,Experiment 1: effect on the CNIC step for women,20,0.118012,0.118237,0.0137808,0.013911,1,significant after Holm,1
 cnic_men,Experiment 1: effect on the CNIC step for men,20,0.053431,0.0533593,0.00823822,0.00955316,1,significant after Holm,1
 extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,20,0.3,0.301715,0.0944388,0.088624,0.9,gender difference significant after Holm,0.8
 fraud_rise,Experiment 1: rise in the fraud-flag rate,20,0.002,0.00174064,0.00159878,0.00204509,1,guardrail passed,0.45
-exp2_raw,Experiment 2: effect on bill payments per user (raw),20,0.175918,0.171843,0.0466483,0.0427994,0.9,significant,1
-exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),20,0.175918,0.177711,0.0398233,0.0359255,0.95,significant,1
+exp2_raw,Experiment 2: effect on bill payments per user (raw),20,0.175879,0.171082,0.0413188,0.0428959,0.95,significant,1
+exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),20,0.175879,0.172779,0.0326407,0.0360834,0.95,significant,1
+exp2_lin,Experiment 2: effect on bill payments per user (regression-adjusted),20,0.175879,0.170937,0.0347383,0.0345832,0.95,significant,1
+exp2_later,Experiment 2: effect on November-December transactions,20,0,0.0263071,0.310314,0.278909,0.95,significant (a false alarm),0.05
+launch_did,Sindh launch: effect on first cash-in (difference-in-differences),20,0.0678507,0.0706122,0.00898774,0.0100492,0.95,significant,1

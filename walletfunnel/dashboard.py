@@ -16,7 +16,10 @@ TABLES = {"funnel": "funnel_overall", "segments": "funnel_segments", "monthly": 
           "cohorts": "retention_cohorts", "survival": "survival", "churn": "churn_drivers", "value": "channel_value", "usage": "usage",
           "exp1": "exp1_metrics", "exp1Seg": "exp1_segments", "exp1Int": "exp1_interactions", "exp1Model": "exp1_gender_model",
           "exp2": "exp2_metrics", "peeking": "peeking", "recovery": "truth_recovery", "repeats": "repeat_runs",
-          "repeatSummary": "repeat_summary", "calibration": "calibration", "sbp": "sbp_quarters"}
+          "repeatSummary": "repeat_summary", "calibration": "calibration", "sbp": "sbp_quarters",
+          "seqDesigns": "seq_designs", "seqReplay": "seq_replay", "bayesValue": "bayes_value", "upliftTenths": "uplift_tenths",
+          "upliftCurve": "uplift_curve", "upliftCheck": "uplift_check", "adjustment": "adjustment", "perTransaction": "per_transaction",
+          "followUps": "follow_ups", "launchCells": "launch_cells", "launchEstimates": "launch_estimates", "launchEvent": "launch_event"}
 
 
 def _records(frame: pd.DataFrame, digits: int = 6) -> list[dict]:
@@ -39,7 +42,8 @@ def payload() -> dict:
     out = {key: _records(pd.read_csv(config.PROCESSED / f"{name}.csv")) for key, name in TABLES.items()}
     out.update(stats=s, text=docs.statements(s), memo=docs.memo_parts(s), steps=list(config.STEPS), eid=list(config.EID_DAYS),
                channels=list(config.CHANNELS), firstTypes=list(config.FIRST_TYPE), alpha=config.EXP1["alpha"],
-               power=config.EXP1["power"], window=config.WINDOW_DAYS,
+               power=config.EXP1["power"], window=config.WINDOW_DAYS, margin=config.EXP1["fraud_margin"],
+               launch={"name": config.LAUNCH["name"], "start": config.LAUNCH["start"], "reference": config.LAUNCH["reference_month"]},
                links={"repo": config.REPO_URL, "memo": f"{config.REPO_URL}/blob/main/docs/recommendation_memo.md",
                       "method": f"{config.REPO_URL}/blob/main/docs/methodology.md",
                       "simulation": f"{config.REPO_URL}/blob/main/docs/simulation_and_data.md",

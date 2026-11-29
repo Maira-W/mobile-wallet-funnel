@@ -1,0 +1,8 @@
+test,kind,estimate,se,accounts,ci_low,ci_high,p_value
+Sindh after the launch,estimate,0.0749486,0.0101254,41821,0.0551032,0.094794,1.34106e-13
+Placebo: Punjab from July,placebo province,0.0111691,0.0114241,25419,-0.0112216,0.0335598,0.328231
+Placebo: KP from July,placebo province,-0.00342286,0.012906,5543,-0.0287181,0.0218724,0.790844
+Placebo: Balochistan from July,placebo province,0.00463371,0.0264497,1290,-0.0472067,0.0564741,0.860931
+Placebo: AJK from July,placebo province,-0.0486475,0.0322543,783,-0.111865,0.0145697,0.131491
+Placebo: GB from July,placebo province,-0.0901871,0.0655972,219,-0.218755,0.038381,0.169174
+Placebo: Sindh from April (months before July only),placebo time,0.0339064,0.015149,20161,0.00421505,0.0635978,0.0252077

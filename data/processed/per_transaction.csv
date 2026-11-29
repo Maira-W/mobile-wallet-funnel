@@ -1,0 +1,4 @@
+method,diff,se,ci_low,ci_high
+Each transaction counted as independent,0.0116906,0.00301328,0.0057847,0.0175965
+Delta method (users as the units),0.0116906,0.00449314,0.00288422,0.020497
+"Re-randomisation (2,000 shuffles of the arms)",0.0116906,0.00457873,0.00271646,0.0206648

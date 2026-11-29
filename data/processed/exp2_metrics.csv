@@ -1,7 +1,7 @@
 metric,method,role,n1,mean1,n0,mean0,diff,se,ci_low,ci_high,t,df,p_value,relative
-Bill payments in October per user,difference in means,primary,4640,1.35474,4611,1.2108,0.143941,0.0437404,0.0582,0.229682,3.2908,9099.59,0.00100283,0.118881
-Bill payments in October per user,CUPED (September bill payments),primary,4640,1.35474,4611,1.2108,0.160181,0.0367525,0.0881384,0.232224,4.35839,9168.54,1.32454e-05,0.132294
-Non-bill transactions in October per user,difference in means,guardrail,4640,5.75668,4611,5.64064,0.116039,0.134142,-0.146909,0.378987,0.865046,9247.85,0.387036,0.020572
-Bill payments in September per user (before the split),difference in means,balance check,4640,1.51272,4611,1.54196,-0.0292493,0.0427201,-0.11299,0.0544915,-0.684674,9247.92,0.493567,-0.0189689
-Paid at least one bill in October,difference in shares,secondary,4640,0.49181,4611,0.472132,0.0196785,0.0103882,-0.000682002,0.040039,,,0.0582334,0.0416801
-Transacted in October,difference in shares,guardrail,4640,0.77306,4611,0.765994,0.00706598,0.00875692,-0.0100973,0.0242292,,,0.419723,0.00922459
+Bill payments in October per user,difference in means,primary,4664,1.29202,4633,1.17634,0.11568,0.0422744,0.0328131,0.198548,2.73641,9208.63,0.00622319,0.0983389
+Bill payments in October per user,CUPED (September bill payments),primary,4664,1.29202,4633,1.17634,0.161237,0.0356522,0.0913507,0.231123,4.5225,9247.48,6.18753e-06,0.137066
+Non-bill transactions in October per user,difference in means,guardrail,4664,5.73563,4633,5.65659,0.0790406,0.134428,-0.184467,0.342549,0.587978,9292.35,0.556561,0.0139732
+Bill payments in September per user (before the split),difference in means,balance check,4664,1.47363,4633,1.56162,-0.0879954,0.0438368,-0.173925,-0.00206559,-2.00734,9293.55,0.0447425,-0.0563486
+Paid at least one bill in October,difference in shares,secondary,4664,0.475557,4633,0.470106,0.0054517,0.0103558,-0.0148452,0.0257486,,,0.598588,0.0115967
+Transacted in October,difference in shares,guardrail,4664,0.767153,4633,0.770991,-0.00383806,0.00874126,-0.0209706,0.0132945,,,0.660618,-0.00497809

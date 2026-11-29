@@ -1,5 +1,5 @@
 step,key,users,median_hours_from_install,p90_hours_from_install,median_hours_from_step_before,p90_hours_from_step_before,same_day_share
 Registered,registered,52780,1.19694,5.61639,1.19694,5.61639,0.993653
 CNIC verified,verified,37394,21.7692,101.857,19.0525,99.496,0.532813
-First cash-in,funded,27685,112.15,333.85,70.3683,263.14,0.0326169
-First transaction,activated,24209,173.444,426.421,34.9264,153.59,0.00243711
+First cash-in,funded,27930,112.116,333.564,70.3757,262.953,0.0325098
+First transaction,activated,24433,173.392,426.409,34.9514,153.522,0.00241477

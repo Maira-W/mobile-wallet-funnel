@@ -44,6 +44,28 @@
 
 The [memo](docs/recommendation_memo.md) gives the reasoning, the risks and what to measure next.
 
+## Going further
+
+A second layer asks what a stronger experimentation team would add.
+
+**Stopping early, properly.** {{finding_sequential}}
+
+![Experiment 1 replayed as its results arrived, and five ways to run a test](docs/figures/16_sequential.png)
+
+**A Bayesian reading.** {{finding_bayes}}
+
+**Who to remind.** {{finding_uplift}}
+
+![The reminder's effect by predicted uplift, and the share of its effect kept when fewer users are reminded](docs/figures/18_uplift.png)
+
+**Sharper estimates, honest errors.** {{finding_adjustment}} {{finding_per_transaction}}
+
+**Did it last?** {{finding_follow_ups}}
+
+**A launch that was not randomised.** {{finding_launch}}
+
+![Event study and placebo launches for the Sindh agent launch](docs/figures/21_sindh_launch.png)
+
 ## Is the analysis right? It was marked against the truth
 
 {{finding_checks}}
@@ -54,6 +76,8 @@ The [memo](docs/recommendation_memo.md) gives the reasoning, the risks and what 
 
 ![The experiments repeated on 20 more simulated years](docs/figures/14_repeated_experiments.png)
 
+{{finding_uplift_truth}}
+
 ## What is real and what is simulated
 
 | | Real (in `data/raw`, checked against SHA-256 checksums) | Planted or simulated |
@@ -63,6 +87,7 @@ The [memo](docs/recommendation_memo.md) gives the reasoning, the risks and what 
 | The funnel | how much less often women than men end with an account (Findex {{findex_year}}) | every other step effect, and how long each step takes |
 | After the first transaction | the active share of accounts more than six months old (State Bank) | what drives churn, how often people transact, what they pay for |
 | The experiments | none | both changes and their effects, the fraud guardrail, who was eligible |
+| The Sindh launch | none | more cash-in agents in Sindh from {{launch_start}} and their effect on first cash-ins |
 
 The [simulation note](docs/simulation_and_data.md) lists every planted value and shows the simulated app beside each real target ({{calibration_met}} of {{calibration_targets}} met within tolerance).
 
@@ -87,6 +112,8 @@ walletfunnel/              the package: python -m walletfunnel {ingest|verify|si
   funnel.py                funnel, segments, the gender gap, time to each step, step models
   retention.py             monthly actives, cohorts, Kaplan-Meier survival, churn drivers
   experiments.py           experiment 1 and 2: sample-ratio check, effects, guardrails, CUPED, Holm, peeking
+  advanced.py              the second layer: O'Brien-Fleming and mSPRT, Bayesian decision, uplift, Lin and the delta method,
+                           follow-ups, difference-in-differences
   stats.py                 the statistics, each a few lines and tested against statsmodels or a textbook value
   recovery.py              the analysis against the planted truth, and the experiments on 20 more simulated years
   charts.py, dashboard.py, docs.py, notebook.py    the figures, the dashboard, these documents, the notebook
@@ -104,6 +131,7 @@ tests/                     unit tests, planted-truth checks and checks that the 
 - **The calibration is coarse.** Four settings match four kinds of real figure. The State Bank does not publish funnels, churn or experiments, and its "active" count includes every account opened in the last 180 days, which the calibration adjusts for with the growth in accounts (see the simulation note).
 - **The churn drivers are associations,** even though the simulation planted them as causes: a real team would need an experiment to know whether steering users to a bill payment keeps them.
 - **The experiments are clean by construction:** no novelty effects, no interference between users, no logging bugs (the sample-ratio check would catch the last).
+- **One treated province.** The launch analysis has a single treated region, so its standard errors assume no shocks shared by a province and month; the placebo tests are the honest check on that.
 
 ---
 

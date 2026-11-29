@@ -1,7 +1,7 @@
 """The figures in docs/figures, drawn from the tables in data/processed.
 
-Figures 01 to 12 show what the analysis found, as a product team would see it: the planted truth appears only in 13 to 15,
-which check the analysis and the simulation.
+Figures 01 to 12 and 16 to 21 show what the analysis found, as a product team would see it (16 to 21 are the second layer). The
+planted truth appears only in 13 to 15 and 22, which check the analysis and the simulation.
 """
 
 from __future__ import annotations
@@ -15,8 +15,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from matplotlib.dates import DateFormatter  # noqa: E402
+from matplotlib.dates import DateFormatter, DayLocator  # noqa: E402
 from matplotlib.ticker import FuncFormatter, PercentFormatter  # noqa: E402
+from scipy import stats as st  # noqa: E402
 
 from . import config  # noqa: E402
 
@@ -403,9 +404,11 @@ def repeats() -> None:
     main_label = {"exp1_ate": "Effect on activation within 30 days", "cnic_women": "Effect on the CNIC step for women",
                   "cnic_men": "Effect on the CNIC step for men", "extra_women": "Extra log-odds effect on the CNIC step for women",
                   "fraud_rise": "Rise in the fraud-flag rate", "exp2_raw": "Effect on bill payments per user",
-                  "exp2_cuped": "Effect on bill payments per user, CUPED"}
+                  "exp2_cuped": "Effect on bill payments per user, CUPED",
+                  "exp2_lin": "Experiment 2: effect on bill payments, regression-adjusted",
+                  "exp2_later": "Experiment 2: effect on November-December transactions", "launch_did": "Sindh after the launch"}
     main = rec.set_index("quantity")["distance_se"]
-    fig, ax = _figure(9.6, 4.0, "The experiments on 20 more simulated years: where each estimate landed")
+    fig, ax = _figure(9.6, 5.2, "The experiments on 20 more simulated years: where each estimate landed")
     ax.axvspan(-1.96, 1.96, color=WASH, linewidth=0)
     ax.axvline(0, color=MUTED, linewidth=1)
     keys = list(summ["key"])
@@ -451,8 +454,233 @@ def calibration() -> None:
     _save(fig, "15_calibration.png")
 
 
+# ---------------------------------------------------------------------------
+# The second layer
+# ---------------------------------------------------------------------------
+def sequential() -> None:
+    r, d, s = _read("seq_replay.csv"), _read("seq_designs.csv"), _summary()["advanced"]["replay"]
+    r["date"] = pd.to_datetime(r["date"])
+    fig, (left, right) = _figure(11.4, 3.9, "Stopping early without fooling yourself", ncols=2, gridspec_kw={"width_ratios": [3, 2.4]})
+    left.plot(r["date"], r["z"].abs(), color=BLUE, linewidth=1.8, label="|z| on the results known that day")
+    looks = r[r["look"] & (r["obf_bound"] <= 7.5)]                 # the first looks' boundaries are far off the scale
+    left.plot(looks["date"], looks["obf_bound"], "_", ms=14, mew=2, color=INK, label="O'Brien-Fleming boundary (weekly)")
+    left.axhline(1.96, color=MUTED, linewidth=1)
+    left.text(r["date"].iloc[0], 2.02, "1.96: stop at the first p < 0.05", fontsize=8, color=INK2, va="bottom")
+    for key, label in (("naive_first", "first p < 0.05"), ("always_valid_first", "always-valid p < 0.05"), ("obf_first", "boundary crossed")):
+        if s[key]:
+            day = pd.Timestamp(s[key])
+            z = float(r.loc[r["date"] == day, "z"].abs().iloc[0])
+            left.annotate(f"{label}\n{day:%d %b}", (day, z), xytext=(0, 26), textcoords="offset points", ha="center", fontsize=7.5,
+                          color=INK, arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.8})
+    left.set_ylim(0, 8)
+    left.xaxis.set_major_locator(DayLocator(bymonthday=[1, 15]))
+    left.xaxis.set_major_formatter(DateFormatter("%d %b"))
+    left.set_title("Experiment 1 replayed as its 30-day results arrived")
+    left.legend(loc="upper right", fontsize=7.5)
+    d = d.iloc[::-1].reset_index(drop=True)
+    y = np.arange(len(d))
+    right.barh(y + 0.17, d["power"], height=0.3, color=BLUE, label="Finds a real lift of the planned size")
+    right.barh(y - 0.17, d["false_alarms"], height=0.3, color=ORANGE, label="Declares a winner when there is none")
+    for yi, row in zip(y, d.itertuples()):
+        right.text(row.power + 0.01, yi + 0.17, f"{row.power:.0%}", va="center", fontsize=8, color=INK)
+        right.text(row.false_alarms + 0.01, yi - 0.17, f"{row.false_alarms:.0%}", va="center", fontsize=8, color=INK)
+    right.axvline(0.05, color=MUTED, linewidth=1)
+    right.set_yticks(y, [textwrap(rule, 30) for rule in d["rule"]], fontsize=8)
+    right.set_xlim(0, 1.08)
+    right.xaxis.set_major_formatter(SHARE)
+    right.set_title("Five ways to run a test this size")
+    right.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.1), fontsize=7.5, ncol=2)
+    for ax in (right,):
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="y", length=0)
+    _note(fig, f"Left: each install's outcome is known 30 days after it installed. Right: {_summary()['advanced']['sequential_design'].get('tau', 0) * 100:.1f}-point "
+               "lift, 2,000 simulated tests each way; the grey line is 5%. Simulated data.")
+    _save(fig, "16_sequential.png")
+
+
+def bayesian() -> None:
+    b, v = _summary()["advanced"]["bayes"], _read("bayes_value.csv")
+    margin = config.EXP1["fraud_margin"]
+    fig, axes = _figure(12.4, 3.4, "Experiment 1, read the Bayesian way", ncols=3, gridspec_kw={"width_ratios": [1, 1, 1.35]})
+    one_decimal = FuncFormatter(lambda v, _: f"{v * 100:+.1f}" if abs(v) > 1e-12 else "0")
+    for ax, (mean, low, high, title, line, label, fmt) in zip(axes[:2], [
+            (b["lift_mean"], b["lift_low"], b["lift_high"], "First transactions within 30 days", 0.0,
+             f"chance it helps\n{b['p_better']:.2%}", PP),
+            (b["rise_mean"], b["rise_low"], b["rise_high"], "Accounts flagged for fraud", margin,
+             f"chance the rise passes\nthe {margin * 100:.1f}-point margin: {b['p_rise_over_margin']:.0%}", one_decimal)]):
+        sd = (high - low) / (2 * 1.959964)
+        xs = np.linspace(mean - 4.2 * sd, mean + 4.2 * sd, 300)
+        ys = st.norm.pdf(xs, mean, sd)
+        ax.plot(xs, ys, color=BLUE)
+        ax.fill_between(xs, 0, ys, where=xs > line if line else xs < line, color=ORANGE if line else MUTED, alpha=0.35, linewidth=0)
+        ax.axvline(line, color=INK2 if line else MUTED, linewidth=1)
+        ax.text(0.03, 0.95, label, transform=ax.transAxes, fontsize=8, color=INK, va="top")
+        ax.set_ylim(0, ys.max() * 1.35)
+        ax.set_yticks([])
+        ax.xaxis.set_major_formatter(fmt)
+        ax.set_title(title)
+        ax.set_xlabel("rise, percentage points", fontsize=8)
+        ax.spines["left"].set_visible(False)
+    ax = axes[2]
+    y = np.arange(len(v))[::-1]
+    colors = [BLUE if n > 0 else ORANGE for n in v["expected_net"]]
+    ax.barh(y, v["expected_net"], height=0.45, color=colors)
+    for yi, row in zip(y, v.itertuples()):
+        ax.text(row.expected_net + (8 if row.expected_net >= 0 else -8), yi, f"{row.expected_net:+,.0f} ({row.p_positive:.0%} it pays)",
+                va="center", ha="left" if row.expected_net >= 0 else "right", fontsize=8, color=INK)
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ax.set_yticks(y, [f"a flag costs {k} first transactions" for k in v["fraud_cost"]], fontsize=8)
+    ax.set_xlim(v["expected_net"].min() * 1.9 - 50, max(v["expected_net"].max() * 2.2, 200))
+    ax.set_title("Net value of shipping, per 10,000 installs")
+    ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+    _note(fig, "Uniform priors and Beta posteriors for each arm; the curves are drawn from the posterior means and 95% credible "
+               "intervals. Right: first transactions gained minus k times the fraud flags added. Simulated data.")
+    _save(fig, "17_bayesian.png")
+
+
+def uplift_figure() -> None:
+    tenths, curve, s = _read("uplift_tenths.csv"), _read("uplift_curve.csv"), _summary()["advanced"]["uplift"]
+    fig, (left, right) = _figure(11.0, 3.7, "Who to remind: the reminder's effect by predicted uplift", ncols=2)
+    left.vlines(tenths["tenth"], tenths["ci_low"], tenths["ci_high"], color=BLUE, linewidth=1.6)
+    left.plot(tenths["tenth"], tenths["observed"], "o", ms=5.5, color=BLUE)
+    left.plot(tenths["tenth"], tenths["predicted"], "D", ms=5, color=ORANGE, label="predicted")
+    left.axhline(s["reminder_effect"], color=MUTED, linewidth=1)
+    left.set_xticks(range(1, 11))
+    left.set_xlabel("Tenth of users by predicted uplift (1 = predicted to gain most)")
+    left.set_ylabel("Extra bill payments in October")
+    left.set_title("Observed effect in each tenth of users")
+    left.plot([], [], "o", color=BLUE, label="observed, with 95% interval")
+    left.legend(loc="upper right", fontsize=8)
+    left.grid(axis="x", visible=False)
+    right.plot(curve["share"], curve["proportional_kept"], color=BLUE, marker="o", ms=4, label="One model, effect proportional to usual use")
+    right.plot(curve["share"], curve["two_models_kept"], color=ORANGE, marker="o", ms=4, label="Two models, one per arm")
+    right.plot([0, 1], [0, 1], color=MUTED, linewidth=1, label="Remind at random")
+    right.axvline(s["target_share"], color=GRID, linewidth=1)
+    right.set_xlim(0, 1.02)
+    right.xaxis.set_major_formatter(SHARE)
+    right.yaxis.set_major_formatter(SHARE)
+    right.set_xlabel("Share of users reminded, highest predicted uplift first")
+    right.set_ylabel("Share of the extra bill payments kept")
+    right.set_title("Held-out users (estimated, so noisy)")
+    right.legend(loc="lower right", fontsize=8)
+    _note(fig, f"Tenths by the learner that kept more on held-out users ({s['chosen_name'].lower()}). Each user's uplift is predicted "
+               "by models fitted on the other half of the users. The kept share is the difference between the arms among the users "
+               "reminded, so it can pass 100% by chance. Simulated data.")
+    _save(fig, "18_uplift.png")
+
+
+def adjustment_figure() -> None:
+    a, p = _read("adjustment.csv"), _read("per_transaction.csv")
+    fig, (left, right) = _figure(11.0, 2.9, "Sharper and honest standard errors", ncols=2)
+    a = a.iloc[::-1].reset_index(drop=True)
+    y = np.arange(len(a))
+    for yi, row in zip(y, a.itertuples()):
+        _interval(left, yi, row.diff, row.ci_low, row.ci_high)
+        left.text(row.ci_high + 0.006, yi, f"{row.diff:+.3f}  (variance {-row.variance_reduction:+.0%})" if row.variance_reduction else f"{row.diff:+.3f}",
+                  va="center", fontsize=8, color=INK)
+    left.set_yticks(y, a["estimator"])
+    left.set_xlim(0, 0.44)
+    left.set_title("Experiment 2: extra bill payments per user")
+    p = p.iloc[::-1].reset_index(drop=True)
+    y = np.arange(len(p))
+    for yi, row in zip(y, p.itertuples()):
+        _interval(right, yi, row.diff, row.ci_low, row.ci_high, color=ORANGE if row.method.startswith("Each") else BLUE)
+        right.text(row.ci_high + 0.0006, yi, f"SE {row.se * 100:.2f} pts", va="center", fontsize=8, color=INK)
+    right.set_yticks(y, [textwrap(m, 30) for m in p["method"]], fontsize=8)
+    right.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v * 100:+.1f}" if abs(v) > 1e-12 else "0"))
+    right.set_xlim(0, 0.03)
+    right.set_title("Share of October transactions that were bills (points)")
+    for ax in (left, right):
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="y", length=0)
+    _note(fig, "Left: lines are 95% intervals; regression adjustment uses everything known before the split. Right: users were "
+               "randomised, not transactions, so counting transactions as independent makes the interval too narrow. Simulated data.")
+    _save(fig, "19_adjustment.png")
+
+
+def follow_ups_figure() -> None:
+    f = _read("follow_ups.csv")
+    fig, axes = _figure(11.0, 2.4, "Did it last? The experiments, months later", ncols=3)
+    panels = [(f.iloc[0], "Exp. 1: churn of its users\n(treatment against control)", 1.0, lambda v: f"{v:.2f}", "risk ratio"),
+              (f.iloc[1], "Exp. 1: installs transacting\nin December", 0.0, lambda v: f"{v * 100:+.1f} pts", "difference"),
+              (f.iloc[2], "Exp. 2: transactions in Nov\nand Dec per user", 0.0, lambda v: f"{v:+.2f}", "difference")]
+    for ax, (row, title, ref, fmt, xlabel) in zip(axes, panels):
+        ax.axvline(ref, color=MUTED, linewidth=1)
+        _interval(ax, 0, row["estimate"], row["ci_low"], row["ci_high"])
+        ax.text(row["estimate"], 0.28, fmt(row["estimate"]), ha="center", fontsize=9, color=INK)
+        ax.set_ylim(-0.6, 0.7)
+        ax.set_yticks([])
+        ax.set_title(title, fontsize=9)
+        ax.set_xlabel(xlabel, fontsize=8)
+        span = max(abs(row["ci_high"] - ref), abs(row["ci_low"] - ref)) * 1.25
+        ax.set_xlim(ref - span, ref + span)
+        ax.spines["left"].set_visible(False)
+    axes[1].xaxis.set_major_formatter(PP)
+    _note(fig, "Lines are 95% intervals. Users the simpler check brought in leave no faster, so its extra first transactions carry "
+               "through to December; the reminder changed October and nothing after. Simulated data.")
+    _save(fig, "20_follow_ups.png")
+
+
+def launch_figure() -> None:
+    ev, est, s = _read("launch_event.csv"), _read("launch_estimates.csv"), _summary()["advanced"]["launch"]
+    fig, (left, right) = _figure(11.4, 3.6, "The Sindh agent launch, without a randomised test", ncols=2, gridspec_kw={"width_ratios": [3, 2.6]})
+    left.axhline(0, color=MUTED, linewidth=1)
+    left.axvline(6.5, color=INK2, linewidth=1)
+    left.text(6.55, ev["ci_high"].max(), " launch, 1 July", fontsize=8, color=INK2, va="top")
+    for row in ev.itertuples():
+        if row.reference:
+            left.plot(row.month, 0, "o", ms=6, color="white", markeredgecolor=BLUE, markeredgewidth=1.6)
+        else:
+            left.vlines(row.month, row.ci_low, row.ci_high, color=BLUE, linewidth=1.6)
+            left.plot(row.month, row.estimate, "o", ms=5.5, color=BLUE)
+    left.set_xticks(ev["month"], [pd.Timestamp(2025, m, 1).strftime("%b") for m in ev["month"]])
+    left.yaxis.set_major_formatter(PP)
+    left.set_ylabel("Sindh minus other provinces,\nagainst June (points)")
+    left.set_title("Event study: cash-in among new accounts, by month of verification")
+    left.grid(axis="x", visible=False)
+    e = est.iloc[::-1].reset_index(drop=True)
+    y = np.arange(len(e))
+    right.axvline(0, color=MUTED, linewidth=1)
+    for yi, row in zip(y, e.itertuples()):
+        _interval(right, yi, row.estimate, row.ci_low, row.ci_high, color=BLUE if row.kind == "estimate" else MUTED)
+    right.set_yticks(y, [textwrap(t, 34) for t in e["test"]], fontsize=8)
+    right.xaxis.set_major_formatter(PP)
+    right.set_title("Difference-in-differences, and placebo launches")
+    right.grid(axis="y", visible=False)
+    right.tick_params(axis="y", length=0)
+    _note(fig, f"Linear probability models with province and month fixed effects, women and channel; 95% intervals. Joint test that "
+               f"the months before July are zero: p = {s['pretrend_p']:.2f}. Simulated data.")
+    _save(fig, "21_sindh_launch.png")
+
+
+def uplift_truth() -> None:
+    c, s = _read("uplift_check.csv"), _summary()["uplift_check"]
+    fig, ax = _figure(7.6, 3.6, "Checked against each user's planted uplift")
+    ax.plot(c["share"], c["oracle_kept"], color=INK, linewidth=1.4, label="Knowing each user's true uplift")
+    ax.plot(c["share"], c["proportional_true_kept"], color=BLUE, marker="o", ms=4, label="One model, effect proportional to usual use")
+    ax.plot(c["share"], c["two_models_true_kept"], color=ORANGE, marker="o", ms=4, label="Two models, one per arm")
+    ax.plot([0, 1], [0, 1], color=MUTED, linewidth=1, label="Remind at random")
+    ax.axvline(s["target_share"], color=GRID, linewidth=1)
+    ax.xaxis.set_major_formatter(SHARE)
+    ax.yaxis.set_major_formatter(SHARE)
+    ax.set_xlabel("Share of users reminded")
+    ax.set_ylabel("Share of the true extra bill payments kept")
+    ax.legend(loc="lower right", fontsize=8)
+    _note(fig, f"Reminding the top {s['target_share']:.0%}: the proportional model keeps {s['true_kept_proportional']:.0%} of the true "
+               f"extra bill payments, the two-model approach {s['true_kept_two_models']:.0%}, perfect knowledge {s['oracle_kept']:.0%}. "
+               f"Rank correlation with the truth: {s['spearman_proportional']:.2f} and {s['spearman_two_models']:.2f}.")
+    _save(fig, "22_uplift_truth.png")
+
+
+def textwrap(text: str, width: int) -> str:
+    import textwrap as tw
+    return "\n".join(tw.wrap(text, width))
+
+
 FIGURES = [funnel, segments, gender_gap, over_the_year, cohorts, survival, churn_drivers, channel_value, experiment1,
-           experiment1_segments, experiment2, peeking, recovery, repeats, calibration]
+           experiment1_segments, experiment2, peeking, recovery, repeats, calibration, sequential, bayesian, uplift_figure,
+           adjustment_figure, follow_ups_figure, launch_figure, uplift_truth]
 
 
 def make_all() -> None:

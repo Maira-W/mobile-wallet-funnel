@@ -8,7 +8,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import config, experiments, funnel, recovery, retention, simulate, stats
+from . import advanced, config, experiments, funnel, recovery, retention, simulate, stats
 
 RETENTION_MONTHS = (1, 3, 6)          # survival is quoted this many months after the first transaction
 VALUE_MONTH = 3                       # channels are compared on users still active this many months after their first transaction
@@ -167,11 +167,19 @@ def run(users: pd.DataFrame | None = None, months: pd.DataFrame | None = None, f
     folder = folder or config.PROCESSED
     folder.mkdir(parents=True, exist_ok=True)
     t, designs = tables(users, months)
+    second, summary_second, predictions = advanced.tables(users, months, designs["exp1"])
+    t.update(second)
     calibration = pd.read_csv(folder / "calibration.csv")
     summary = build_summary(users, months, t, designs, calibration)
+    summary["advanced"] = summary_second
     truth = simulate.load_truth(folder)
     t["truth_recovery"] = recovery.table(t, truth)
     summary["recovery"] = recovery.summary(t["truth_recovery"])
+    latent_file = (interim or config.INTERIM) / "latent.csv.gz"
+    latent = simulate.load_latent(interim) if latent_file.exists() else None
+    curve, summary["uplift_check"] = recovery.uplift_check(predictions, latent, config.UPLIFT["target_share"])
+    if not curve.empty:
+        t["uplift_check"] = curve
     t["repeat_runs"], t["repeat_summary"] = recovery.repeats(truth["calibrated"], runs=repeat_runs, n=truth["n_installs"])
     summary["repeats"] = {r.key: {"quantity": r.quantity, "runs": r.runs, "planted": r.planted, "estimate_mean": r.estimate_mean,
                                   "estimate_sd": r.estimate_sd, "se_mean": r.se_mean, "coverage": r.coverage, "flag": r.flag,

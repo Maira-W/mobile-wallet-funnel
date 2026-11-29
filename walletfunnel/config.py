@@ -103,6 +103,18 @@ PEEKING = {"simulations": 2000, "seed": 7}
 REPEATS = {"runs": 20, "first_seed": 1001}
 
 # ---------------------------------------------------------------------------
+# The second layer
+# ---------------------------------------------------------------------------
+# A launch the team did not randomise: more cash-in agents in Sindh from 1 July 2025. It raises the log-odds of a first cash-in
+# for accounts verified in Sindh from that day on (PLANTED). The analysis compares Sindh with the other provinces before and after
+# (difference-in-differences) on accounts verified from January to November, whose 30 days to cash in all end before the data cut.
+LAUNCH = {"name": "More cash-in agents in Sindh", "province": "Sindh", "start": "2025-07-01", "effect_logit": 0.40,
+          "last_month": 11, "reference_month": 6, "placebo_month": 4}
+SEQUENTIAL = {"look_every_days": 7, "simulations": 2000, "seed": 8}   # weekly looks (O'Brien-Fleming) or daily ones (mSPRT)
+BAYES = {"draws": 200_000, "seed": 9, "fraud_costs": (5, 10, 20, 50)}  # one fraud flag costs as much as this many first transactions
+UPLIFT = {"folds": 2, "seed": 10, "target_share": 0.3}                  # the reminder sent to this share of users, by predicted uplift
+
+# ---------------------------------------------------------------------------
 # Analysis settings
 # ---------------------------------------------------------------------------
 CONFIDENCE = 0.95

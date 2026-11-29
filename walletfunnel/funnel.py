@@ -174,14 +174,18 @@ def design(frame: pd.DataFrame) -> pd.DataFrame:
 
 def drivers(users: pd.DataFrame) -> pd.DataFrame:
     """A logistic model of each step among those who reached the step before, fitted on installs before experiment 1 began, all of
-    which had time to finish every step before the data cut. The analysis is not told which covariates matter at which step, so
-    each model has them all."""
+    which had time to finish every step before the data cut. The cash-in model leaves out accounts verified in Sindh after the agent
+    launch, which changed that step there. The analysis is not told which covariates matter at which step, so each model has them
+    all."""
     pre = users[users["installed_at"] < pd.Timestamp(config.EXP1["start"])]
     x = design(pre)
+    launched = ((pre["province"] == config.LAUNCH["province"]) & (pre["verified_at"] >= pd.Timestamp(config.LAUNCH["start"]))).to_numpy()
     rows = []
     before = np.ones(len(pre), dtype=bool)
     for key in config.STEP_KEYS[1:]:
         took = pre[f"{key}_at"].notna().to_numpy()
+        if key == "funded":
+            before = before & ~launched
         fit = sm.Logit(took[before].astype(float), x[before]).fit(disp=0)
         ci = fit.conf_int(alpha=1 - config.CONFIDENCE)
         for term in x.columns:

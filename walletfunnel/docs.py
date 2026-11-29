@@ -203,12 +203,114 @@ def statements(s: dict) -> dict:
                       f"and the fraud guardrail passed in {rep['fraud_rise']['flag_share']:.0%} although the planted rise "
                       f"({rep['fraud_rise']['planted'] * 100:.1f} points) is inside the margin"
                       + (": the design was underpowered for both." if women < 0.9 and rep["fraud_rise"]["flag_share"] < 0.8 else "."))
+    if "launch_did" in rep:
+        out["repeats"] += (f" The second layer held up too: the Sindh difference-in-differences interval covered the planted effect in "
+                           f"{rep['launch_did']['coverage']:.0%} of the years, and the reminder's effect on November and December, which "
+                           f"is zero, came out significant in {rep['exp2_later']['flag_share']:.0%} of them, the false-alarm rate a 5% test "
+                           f"should have.")
+    out.update(second_layer(s))
     out["recommendations"] = recommendations(s)
     return out
 
 
 GROUP_PROSE = {"Funnel step models (log-odds)": "funnel-model coefficients", "Churn risk ratios": "churn risk ratios",
-               "Experiment 1: simpler CNIC check": "experiment-1 quantities", "Experiment 2: bill-payment reminder": "experiment-2 effects"}
+               "Experiment 1: simpler CNIC check": "experiment-1 quantities", "Experiment 2: bill-payment reminder": "experiment-2 effects",
+               "Second layer: follow-ups and adjustment": "second-layer follow-ups",
+               "Sindh launch: difference-in-differences": "Sindh launch estimates"}
+LEARNER_PROSE = {"proportional": "the model in which the reminder multiplies each user's usual bill payments",
+                 "two_models": "the two-model approach (one model per arm)"}
+
+
+def _day(iso: str) -> str:
+    d = pd.Timestamp(iso)
+    return f"{d.day} {d:%B}"
+
+
+def second_layer(s: dict) -> dict:
+    """The sentences of the second layer, chosen from its results."""
+    a = s.get("advanced")
+    if not a:
+        return {}
+    out = {}
+    rp, sd = a["replay"], a["sequential_design"]
+    replay_intro = f"In a replay of experiment 1 as its 30-day results arrived ({_day(rp['first_day'])} to {_day(rp['last_day'])})"
+    naive = (f"{replay_intro}, a team stopping at the first p < 0.05 would have stopped on {_day(rp['naive_first'])}, "
+             f"{rp['naive_days_early']} days early, by a rule that in simulation declares a winner in {sd['naive_false_alarms']:.0%} of "
+             f"tests with no real difference. " if rp["naive_first"] else f"{replay_intro}, no day showed p < 0.05 before the end. ")
+    obf = (f"Weekly O'Brien-Fleming boundaries were crossed on {_day(rp['obf_first'])}, {rp['obf_days_early']} days before the last "
+           f"results came in" if rp["obf_first"] else "Weekly O'Brien-Fleming boundaries were never crossed before the last results came in")
+    valid = (f"the always-valid p-value fell below 0.05 on {_day(rp['always_valid_first'])}" if rp["always_valid_first"]
+             else "the always-valid p-value never fell below 0.05")
+    out["sequential"] = (f"{naive}{obf}, and "
+                         f"{valid}. In {sd['simulations']:,} simulated tests of this size, weekly O'Brien-Fleming looks kept false alarms "
+                         f"at {sd['obf_false_alarms']:.0%} and found a lift of the planned size {sd['obf_power']:.0%} of the time, close to "
+                         f"one look at the end ({sd['fixed_power']:.0%}); the always-valid p-value is stricter "
+                         f"({sd['msprt_false_alarms']:.0%} false alarms, {sd['msprt_power']:.0%} power) but may be checked at any time.")
+    b = a["bayes"]
+    margin = config.EXP1["fraud_margin"] * 100
+    weigh = (f" Weighing the two, shipping pays in expectation as long as a fraud flag costs less than about {b['breakeven_cost']:.0f} first "
+             f"transactions." if b["breakeven_cost"] else " Fraud flags did not rise on average, so shipping pays whatever a flag costs.")
+    out["bayes"] = (f"With flat priors, the chance that the simpler check raises first transactions is {b['p_better']:.2%} (95% credible "
+                    f"interval {_pts(b['lift_low'])} to {_pts(b['lift_high'])} points), and the chance that fraud flags rose by more than "
+                    f"the {margin:.1f}-point margin is {b['p_rise_over_margin']:.0%}.{weigh}")
+    u = a["uplift"]
+    chosen = u["chosen"]
+    other = "two_models" if chosen == "proportional" else "proportional"
+    kept_chosen, kept_other = u[f"observed_kept_{chosen}"], u[f"observed_kept_{other}"]
+    out["uplift"] = (f"Two uplift models were fitted on half of the reminder's users and judged on the other half. "
+                     f"{LEARNER_PROSE[chosen][0].upper()}{LEARNER_PROSE[chosen][1:]} did better: reminding the top {u['target_share']:.0%} "
+                     f"of users by its prediction kept an estimated {kept_chosen:.0%} of the extra bill payments, against {kept_other:.0%} "
+                     f"for {LEARNER_PROSE[other]}. Held-out estimates like these are noisy, and picking the better of two flatters the "
+                     f"winner.")
+    c = s.get("uplift_check")
+    if c:
+        true_chosen = c[f"true_kept_{chosen}"]
+        verdict = (f"The held-out estimate of {kept_chosen:.0%} was optimistic." if kept_chosen > true_chosen + 0.05 else
+                   "The held-out estimate was close.")
+        out["uplift_truth"] = (f"Checked against each user's planted uplift, reminding the top {c['target_share']:.0%} by the proportional "
+                               f"model keeps {c['true_kept_proportional']:.0%} of the true extra bill payments and by the two-model "
+                               f"approach {c['true_kept_two_models']:.0%}, against {c['oracle_kept']:.0%} with perfect knowledge and "
+                               f"{c['random_kept']:.0%} at random (rank correlations with the truth: {c['spearman_proportional']:.2f} and "
+                               f"{c['spearman_two_models']:.2f}). {verdict}")
+    adj, p = a["adjustment"], a["per_transaction"]
+    out["adjustment"] = (f"Regression adjustment on everything known before the split (Lin's estimator) cut the variance of the reminder's "
+                         f"estimated effect by {adj['lin_variance_reduction']:.0%}, against {adj['cuped_variance_reduction']:.0%} for "
+                         f"CUPED on September's bill payments alone: the same precision as {adj['lin_equivalent_users']:.2f} times the "
+                         f"users ({adj['lin_diff']:+.3f} bill payments per user, 95% CI {adj['lin_low']:+.3f} to {adj['lin_high']:+.3f}).")
+    out["per_transaction"] = (f"Counting each October transaction as an independent observation makes the standard error of the share of "
+                              f"transactions that are bill payments {p['naive_too_small']:.1f} times too small ({p['naive_se'] * 100:.2f} "
+                              f"points, against {p['delta_se'] * 100:.2f} with the delta method and {p['shuffle_se'] * 100:.2f} from 2,000 "
+                              f"re-randomisations of the arms): users were randomised, so users are the units.")
+    fu = a["follow_ups"]
+    faster = ("leave no faster than the others" if fu["churn_ratio_low"] <= 1 <= fu["churn_ratio_high"] else
+              "leave faster than the others" if fu["churn_ratio_low"] > 1 else "leave more slowly than the others")
+    later = ("changed October and nothing after" if fu["later_low"] <= 0 <= fu["later_high"] else "also moved November and December")
+    weak = (f" Its effect on October bill payments is too weak an instrument (first-stage F = {fu['first_stage_f']:.1f}, under the usual "
+            f"10) to say what one more bill payment does to later activity, so the bill-first association with retention still needs "
+            f"its own test." if fu["first_stage_f"] < 10 else
+            f" Per extra October bill payment, later transactions changed by {fu['per_bill']:+.2f} (95% CI {fu['per_bill_low']:+.2f} to "
+            f"{fu['per_bill_high']:+.2f}).")
+    out["follow_ups"] = (f"Users brought in by the simpler check {faster} (monthly churn risk ratio {fu['churn_ratio']:.2f}, 95% CI "
+                         f"{fu['churn_ratio_low']:.2f} to {fu['churn_ratio_high']:.2f}), so its extra first transactions carry through: "
+                         f"{_pts(fu['december'])} points more of the test's installs transacted in December. The reminder {later} "
+                         f"(November-December transactions {fu['later']:+.2f} per user, 95% CI {fu['later_low']:+.2f} to "
+                         f"{fu['later_high']:+.2f}).{weak}")
+    L = a["launch"]
+    pre = (f"The months before July do not drift apart (joint test p = {L['pretrend_p']:.2f})" if L["pretrend_p"] >= 0.10 else
+           f"The months before July only narrowly pass the test of not drifting apart (joint test p = {L['pretrend_p']:.2f})"
+           if L["pretrend_p"] >= ALPHA else f"The months before July drift apart (joint test p = {L['pretrend_p']:.2f}), a warning sign")
+    placebos = (f"none of the {L['placebos']} placebo launches in the other provinces is significant" if L["placebo_significant"] == 0
+                else f"{L['placebo_significant']} of the {L['placebos']} placebo launches in the other provinces is significant")
+    time = (f" But a placebo launch in Sindh in April, using only the months before July, also comes out significant "
+            f"({_pts(L['time_placebo'])} points, p = {L['time_placebo_p']:.2f}): with one treated province, its own month-to-month "
+            f"swings can pass for an effect, so the evidence is weaker than the narrow interval suggests." if L["time_placebo_p"] < ALPHA
+            else f" A placebo launch in Sindh in April, using only the months before July, finds nothing ({_pts(L['time_placebo'])} "
+                 f"points, p = {L['time_placebo_p']:.2f}).")
+    out["launch"] = (f"The share of new accounts making a first cash-in in Sindh rose from {L['sindh_before']:.1%} before the July agent "
+                     f"launch to {L['sindh_after']:.1%} after, while in the other provinces it went from {L['other_before']:.1%} to "
+                     f"{L['other_after']:.1%}. Difference-in-differences with month and province effects puts the launch's effect at "
+                     f"{_pts(L['did'])} points (95% CI {_pts(L['did_low'])} to {_pts(L['did_high'])}). {pre}, and {placebos}.{time}")
+    return out
 
 
 def recommendations(s: dict) -> list[str]:
@@ -219,17 +321,24 @@ def recommendations(s: dict) -> list[str]:
     if e1["decision"] == "ship":
         out.append(f"**Ship the simpler CNIC check to every new user.** It brings {lift}, and the fraud guardrail passed.")
     elif e1["decision"] == "ship with a fraud watch":
+        bayes = s.get("advanced", {}).get("bayes", {})
+        cost = (f" Read the Bayesian way, shipping pays as long as a fraud flag costs less than about {bayes['breakeven_cost']:.0f} first "
+                f"transactions, so the team should put a number on that cost." if bayes.get("breakeven_cost") else "")
         out.append(f"**Ship the simpler CNIC check, with a fraud watch.** It brings {lift}. The fraud guardrail was not settled, so "
                    f"keep a tenth of new users on the old check for the next three months and compare fraud flags; stop the rollout "
-                   f"if the gap passes {e1['fraud_margin'] * 100:.1f} points.")
+                   f"if the gap passes {e1['fraud_margin'] * 100:.1f} points.{cost}")
     else:
         out.append(f"**Do not ship the simpler CNIC check yet** ({e1['decision']}).")
     if e2["decision"] == "roll out":
         others = ("with no clear change in other transactions" if e2["other_ci_low"] <= 0 <= e2["other_ci_high"] else
                   "and other transactions rose too" if e2["other_ci_low"] > 0 else
                   "but other transactions fell, so check what it displaces before rolling it out")
+        u = s.get("advanced", {}).get("uplift")
+        ranked = "predicted usual bill payments" if u and u["chosen"] == "proportional" else "predicted uplift"
+        target = (f" If each reminder costs money, send it first to the top {u['target_share']:.0%} of users by {ranked}, who carry "
+                  f"most of the gain." if u else "")
         out.append(f"**Send the bill-payment reminder to active users.** It adds {e2['cuped_diff']:+.2f} bill payments per user a month "
-                   f"({e2['cuped_relative']:+.0%}), {others}.")
+                   f"({e2['cuped_relative']:+.0%}), {others}.{target}")
     else:
         out.append("**Do not roll out the bill-payment reminder on this evidence:** the test found no clear effect.")
     first, second = g["steps"][0], g["steps"][1]
@@ -244,9 +353,27 @@ def recommendations(s: dict) -> list[str]:
     out.append(f"**Test a bill payment as the first transaction.** Users who began with one were still active at six months "
                f"{r['by_first_type'][r['best_first_type']]['s6']:.0%} of the time against {r['s6']:.0%} overall, but that is an "
                f"association; an onboarding test would show whether nudging people to it keeps them.")
-    out.append(f"**Decide experiment lengths in advance and do not stop at the first good day.** Daily peeking turned a 5% "
-               f"false-alarm rate into {k['false_positive_rate']['61']:.0%}; if the team must look early, use a boundary such as "
-               f"|z| > {k['boundary']:.2f}. Size guardrails as well as the main metric.")
+    a = s.get("advanced")
+    if not a:
+        out.append(f"**Decide experiment lengths in advance and do not stop at the first good day.** Daily peeking turned a 5% "
+                   f"false-alarm rate into {k['false_positive_rate']['61']:.0%}; if the team must look early, use a boundary such as "
+                   f"|z| > {k['boundary']:.2f}. Size guardrails as well as the main metric.")
+        return out
+    rp, sd = a["replay"], a["sequential_design"]
+    early = (f" and would have called the CNIC check on {_day(rp['obf_first'])}, {rp['obf_days_early']} days early" if rp["obf_first"] else "")
+    out.append(f"**Plan early stopping instead of peeking.** Daily peeking turned a 5% false-alarm rate into "
+               f"{k['false_positive_rate']['61']:.0%}. Weekly O'Brien-Fleming boundaries keep it near 5% ({sd['obf_false_alarms']:.0%} in "
+               f"simulation){early}. Size guardrails as well as the main metric.")
+    L = a["launch"]
+    fragile = (" (a placebo launch in Sindh in April was itself significant)" if L["time_placebo_p"] < ALPHA else "")
+    out.append(f"**Randomise the next agent launches.** By difference-in-differences the Sindh agent launch raised first cash-ins by "
+               f"about {L['did'] * 100:.1f} points, but one treated province makes for fragile evidence{fragile}. Rolling the agents out "
+               f"to the other provinces in a random order (a stepped-wedge design) would settle it and spread the gain at the same time.")
+    adj, p = a["adjustment"], a["per_transaction"]
+    out.append(f"**Make regression adjustment and the delta method the defaults.** Adjusting for behaviour before the test cut the "
+               f"variance of experiment 2's estimate by {adj['lin_variance_reduction']:.0%}, as good as {adj['lin_equivalent_users']:.1f} "
+               f"times the users; and a metric counted per transaction needs the delta method (the naive standard error was "
+               f"{p['naive_too_small']:.1f} times too small).")
     return out
 
 
@@ -384,6 +511,59 @@ def exp2_table() -> str:
     return _table(["Metric", "Method", "Role", "Control", "Treatment", "Difference (95% CI)", "Test"], rows, "lllrrrl")
 
 
+def seq_table() -> str:
+    d = _read("seq_designs.csv")
+    rows = [[x.rule, f"{x.false_alarms:.1%}", f"{x.power:.0%}", f"{x.median_stop_day:.0f}" if pd.notna(x.median_stop_day) else "",
+             f"{x.average_days_run:.0f}"] for x in d.itertuples()]
+    return _table(["Rule", "False alarms (no real difference)", "Power (a real lift of the planned size)", "Median day it stops",
+                   "Average days run"], rows, "lrrrr")
+
+
+def bayes_table() -> str:
+    v = _read("bayes_value.csv")
+    rows = [[f"{x.fraud_cost}", f"{x.expected_net:+,.0f}", f"{x.p_positive:.0%}", f"{x.loss_if_ship:,.0f}", f"{x.loss_if_not:,.0f}",
+             x.decision] for x in v.itertuples()]
+    return _table(["A fraud flag costs (first transactions)", "Expected net per 10,000 installs", "Chance shipping pays",
+                   "Expected loss if shipped", "Expected loss if not", "Decision"], rows, "rrrrrl")
+
+
+def adjustment_table() -> str:
+    a = _read("adjustment.csv")
+    rows = [[x.estimator, x.covariates, f"{x.diff:+.3f} ({x.ci_low:+.3f} to {x.ci_high:+.3f})", f"{x.se:.4f}", f"{x.variance_reduction:.0%}",
+             f"{x.equivalent_users:.2f}"] for x in a.itertuples()]
+    return _table(["Estimator", "Covariates", "Effect per user (95% CI)", "Standard error", "Variance cut", "Worth this many times the users"],
+                  rows, "llrrrr")
+
+
+def per_transaction_table() -> str:
+    p = _read("per_transaction.csv")
+    rows = [[x.method, f"{_pts(x.diff, 2)} ({_pts(x.ci_low, 2)} to {_pts(x.ci_high, 2)})", f"{x.se * 100:.2f}"] for x in p.itertuples()]
+    return _table(["Standard error from", "Difference in the bill share, points (95% CI)", "Standard error, points"], rows, "lrr")
+
+
+def follow_ups_table() -> str:
+    f = _read("follow_ups.csv")
+    rows = []
+    for x in f.itertuples():
+        fmt = ((lambda v: f"{v:.2f}") if x.measure in ("risk ratio", "ratio") else
+               (lambda v: _pts(v)) if x.measure == "difference in shares" else (lambda v: f"{v:+.2f}"))
+        rows.append([x.question, x.measure, f"{fmt(x.estimate)} ({fmt(x.ci_low)} to {fmt(x.ci_high)})", f"p {_p(x.p_value)}"])
+    return _table(["Question", "Measure", "Estimate (95% CI)", "Test"], rows, "llrl")
+
+
+def launch_table() -> str:
+    e = _read("launch_estimates.csv")
+    rows = [[x.test, f"{x.accounts:,}", f"{_pts(x.estimate)} ({_pts(x.ci_low)} to {_pts(x.ci_high)})", f"p {_p(x.p_value)}"]
+            for x in e.itertuples()]
+    return _table(["Estimate", "Accounts", "Effect on cash-in, points (95% CI)", "Test"], rows, "lrrl")
+
+
+def launch_cells_table() -> str:
+    c = _read("launch_cells.csv")
+    rows = [[x.group, x.period, f"{x.accounts:,}", f"{x.cash_in_rate:.1%}"] for x in c.itertuples()]
+    return _table(["Accounts verified in", "Period", "Accounts", "Made a first cash-in"], rows, "llrr")
+
+
 def churn_table() -> str:
     d = _read("churn_drivers.csv")
     d = d[d["term"] != "Intercept"]
@@ -456,9 +636,30 @@ def values() -> dict:
         "true_exp1_ate": _pts(t["exp1_true_ate"], 2), "true_exp2_ate": f"{t['exp2_true_ate_bills']:+.3f}",
         **{f"n_{key}_terms": s["recovery"]["by_group"][group]["quantities"] for key, group in
            (("step", "Funnel step models (log-odds)"), ("churn", "Churn risk ratios"), ("exp1", "Experiment 1: simpler CNIC check"),
-            ("exp2", "Experiment 2: bill-payment reminder"))},
+            ("exp2", "Experiment 2: bill-payment reminder"), ("second", "Second layer: follow-ups and adjustment"),
+            ("launch", "Sindh launch: difference-in-differences"))},
         **memo_parts(s),
     }
+    a = s["advanced"]
+    v.update({
+        "finding_sequential": st["sequential"], "finding_bayes": st["bayes"], "finding_uplift": st["uplift"],
+        "finding_uplift_truth": st.get("uplift_truth", ""), "finding_adjustment": st["adjustment"],
+        "finding_per_transaction": st["per_transaction"], "finding_follow_ups": st["follow_ups"], "finding_launch": st["launch"],
+        "seq_table": seq_table(), "bayes_table": bayes_table(), "adjustment_table": adjustment_table(),
+        "per_transaction_table": per_transaction_table(), "follow_ups_table": follow_ups_table(), "launch_table": launch_table(),
+        "launch_cells_table": launch_cells_table(),
+        "look_every": config.SEQUENTIAL["look_every_days"], "seq_sims": f"{config.SEQUENTIAL['simulations']:,}",
+        "obf_looks": a["replay"]["obf_looks"], "msprt_tau": f"{a['sequential_design']['tau'] * 100:.1f}",
+        "bayes_draws": f"{config.BAYES['draws']:,}", "fraud_costs": _join(str(k) for k in config.BAYES["fraud_costs"]),
+        "uplift_folds": config.UPLIFT["folds"], "uplift_target": f"{config.UPLIFT['target_share']:.0%}",
+        "first_stage_f": f"{a['follow_ups']['first_stage_f']:.1f}",
+        "launch_name": config.LAUNCH["name"], "launch_start": _day(config.LAUNCH["start"]), "launch_logit": f"{config.LAUNCH['effect_logit']:+.2f}",
+        "launch_true_att": _pts(t["launch_true_att"]), "launch_accounts": f"{t['launch_accounts']:,}",
+        "launch_did": _pts(a["launch"]["did"]), "launch_pretrend_p": f"{a['launch']['pretrend_p']:.2f}",
+        "launch_sample": f"{a['launch']['accounts']:,}",
+        "reference_month": pd.Timestamp(2025, config.LAUNCH["reference_month"], 1).strftime("%B"),
+        "placebo_month": pd.Timestamp(2025, config.LAUNCH["placebo_month"], 1).strftime("%B"),
+    })
     return v
 
 

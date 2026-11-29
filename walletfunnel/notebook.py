@@ -164,6 +164,54 @@ display(rec[~rec["covered"]][["group", "quantity", "planted", "estimate", "ci_lo
 pd.read_csv(P / "repeat_summary.csv")[["quantity", "planted", "estimate_mean", "estimate_sd", "se_mean", "coverage", "flag", "flag_share"]]'''
 
 
+SEQUENTIAL = '''# O'Brien-Fleming boundaries from the Lan-DeMets spending function, against the published values for five equal looks.
+from walletfunnel import advanced  # noqa: E402
+
+bounds = advanced.spending_bounds([0.2, 0.4, 0.6, 0.8, 1.0])
+print("five equal looks:", np.round(bounds, 3), "(published: 4.877 3.357 2.680 2.290 2.031)")
+assert np.allclose(bounds, [4.877, 3.357, 2.680, 2.290, 2.031], atol=0.002)
+# The always-valid p-value of the replay, by hand: 1 / (the largest mixture likelihood ratio so far).
+replay = pd.read_csv(P / "seq_replay.csv")
+tau2 = summary["advanced"]["sequential_design"]["tau"] ** 2
+v = (replay["diff"] / replay["z"]) ** 2                                  # the variance of each day's difference
+log_lambda = 0.5 * np.log(v / (v + tau2)) + replay["diff"] ** 2 * tau2 / (2 * v * (v + tau2))
+p_valid = np.minimum(1, np.exp(-np.maximum.accumulate(log_lambda)))
+assert np.allclose(p_valid, replay["p_always_valid"], rtol=1e-3, atol=1e-6)
+r = summary["advanced"]["replay"]
+print(f"first p < 0.05: {r['naive_first']}; always-valid p < 0.05: {r['always_valid_first']}; O'Brien-Fleming crossed: {r['obf_first']}")
+pd.read_csv(P / "seq_designs.csv")'''
+
+LAUNCH = '''# The Sindh launch: the two-by-two difference-in-differences by hand, then the regression on the rebuilt app.
+cells = pd.read_csv(P / "launch_cells.csv").set_index(["group", "period"])["cash_in_rate"]
+raw = ((cells["Sindh", "After (Jul-Nov)"] - cells["Sindh", "Before (Jan-Jun)"])
+       - (cells["Other provinces", "After (Jul-Nov)"] - cells["Other provinces", "Before (Jan-Jun)"]))
+fresh = advanced.did_estimate(users)
+assert abs(raw - summary["advanced"]["launch"]["raw_did"]) < 1e-5 and np.isclose(fresh["diff"], summary["advanced"]["launch"]["did"])
+print(f"by hand: {100 * raw:+.2f} points; with month and province effects: {100 * fresh['diff']:+.2f} "
+      f"(95% CI {100 * fresh['ci_low']:+.2f} to {100 * fresh['ci_high']:+.2f})")
+ev = pd.read_csv(P / "launch_event.csv")
+fig, ax = plt.subplots(figsize=(7, 3.2))
+ax.errorbar(ev["month"], 100 * ev["estimate"], yerr=[100 * (ev["estimate"] - ev["ci_low"]), 100 * (ev["ci_high"] - ev["estimate"])],
+            fmt="o", color=BLUE)
+ax.axhline(0, color="grey", lw=0.8)
+ax.axvline(6.5, color="black", lw=0.8)
+ax.set_xticks(range(1, 12))
+ax.set_xlabel("month of verification (June is the reference)")
+ax.set_ylabel("Sindh minus others, points")
+plt.show()'''
+
+DELTA = '''# The delta method by hand, for the treatment arm's share of October transactions that were bill payments.
+f2 = advanced.exp2_frame(users, months)
+arm = f2[f2["treated"]]
+y, x = arm["oct_bills"].to_numpy(float), arm["oct_transactions"].to_numpy(float)
+ratio = y.mean() / x.mean()
+se = np.sqrt((y.var(ddof=1) - 2 * ratio * np.cov(y, x)[0, 1] + ratio ** 2 * x.var(ddof=1)) / (len(y) * x.mean() ** 2))
+naive = np.sqrt(ratio * (1 - ratio) / x.sum())                          # as if every transaction were independent
+assert np.allclose((ratio, se), advanced.delta_ratio(y, x))
+print(f"bill share {ratio:.4f}: delta-method standard error {se:.5f}, counting transactions as independent {naive:.5f} "
+      f"({se / naive:.2f} times smaller than it should be)")'''
+
+
 def cells() -> list[tuple[str, str]]:
     s = json.loads((config.PROCESSED / "summary.json").read_text(encoding="utf-8"))
     d, f, e1, e2, rec = s["data"], s["funnel"], s["exp1"], s["exp2"], s["recovery"]
@@ -176,12 +224,13 @@ def cells() -> list[tuple[str, str]]:
 **Short answer.** {f['activated_share']:.1%} of installs make a first transaction within 30 days, and the biggest loss is at {f['biggest_loss_step']}. The simpler CNIC check adds {e1['diff'] * 100:+.1f} percentage points (95% CI {e1['ci_low'] * 100:+.1f} to {e1['ci_high'] * 100:+.1f}); the reminder adds {e2['cuped_diff']:+.2f} bill payments per user. The analysis's intervals covered {rec['covered']} of {rec['quantities']} planted values.
 
 This notebook rebuilds the app from the raw files and works the main numbers out by hand, checking each against the committed results. The full pipeline is `python -m walletfunnel all`."""
-    limits = ("## 12. Limits\n\n"
+    limits = ("## 15. Limits\n\n"
               "- **Simulated users.** The findings describe the simulated app; a real one would differ in every effect size.\n"
               "- **Four real anchors.** Women's share of accounts, the province mix and the activity of older accounts (State Bank), and the "
               "gender gap in account ownership (Findex). Everything else is an assumption.\n"
               "- **Associations.** The churn drivers would need an experiment before anyone acted on them.\n"
-              "- **Clean experiments.** No novelty effects, no interference between users, no logging bugs.")
+              "- **Clean experiments.** No novelty effects, no interference between users, no logging bugs.\n"
+              "- **One treated province.** The Sindh estimate assumes no shocks shared by a province and a month; the placebo tests check that.")
     return [
         ("markdown", intro),
         ("code", SETUP),
@@ -207,6 +256,12 @@ This notebook rebuilds the app from the raw files and works the main numbers out
         ("code", PEEKING),
         ("markdown", "## 11. Checking the analysis\n\nThe committed tables compare every estimate with its planted value, and repeat the experiments on 20 more simulated years to show the power each test really had."),
         ("code", RECOVERY),
+        ("markdown", "## 12. Going further: stopping early, properly\n\nO'Brien-Fleming boundaries spend the 5% false-alarm budget slowly, so early looks need overwhelming evidence; the always-valid p-value (mSPRT) may be checked every day. Both are worked out here from their formulas and checked against the committed results."),
+        ("code", SEQUENTIAL),
+        ("markdown", "## 13. A launch that was not randomised\n\nMore cash-in agents arrived in Sindh on 1 July. Difference-in-differences compares Sindh's change with the other provinces' change; the event study shows whether they moved together before July."),
+        ("code", LAUNCH),
+        ("markdown", "## 14. The delta method\n\nUsers were randomised, but a share of transactions counts each transaction. Users are the independent units, so the standard error must come from them."),
+        ("code", DELTA),
         ("markdown", limits),
     ]
 

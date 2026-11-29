@@ -4,12 +4,12 @@
   "complete_installs": 72109,
   "usual_installs": 64546,
   "verified": 46608,
-  "activated": 29869,
-  "active_user_months": 106362,
-  "transactions": 951239,
+  "activated": 30197,
+  "active_user_months": 107214,
+  "transactions": 965865,
   "start": "2025-01-01",
   "end": "2025-12-31",
-  "spells": 23790
+  "spells": 24012
  },
  "calibration": {
   "targets": 9,
@@ -48,185 +48,185 @@
   },
   "Active share of accounts more than six months old": {
    "real": 0.438363,
-   "simulated": 0.438355
+   "simulated": 0.438404
   }
  },
  "funnel": {
   "registered_share": 0.817711399621975,
   "verified_share": 0.579338766151272,
-  "funded_share": 0.42891891054441794,
-  "activated_share": 0.37506584451399,
+  "funded_share": 0.4327146531156075,
+  "activated_share": 0.37853623772193473,
   "registered_step": 0.817711399621975,
   "verified_step": 0.7084880636604775,
-  "funded_step": 0.7403594159490827,
-  "activated_step": 0.874444645114683,
-  "activated_low": 0.3713384373908571,
-  "activated_high": 0.3788081216787141,
+  "funded_step": 0.7469112691875702,
+  "activated_step": 0.8747941281775868,
+  "activated_low": 0.3748018180523518,
+  "activated_high": 0.382285114376398,
   "biggest_loss_step": "CNIC verified",
   "biggest_loss_users": 15386,
   "biggest_loss_share": 0.23837263347070306,
-  "median_hours_to_activation": 173.44416666666666,
-  "same_day_activation": 0.0024371101656408775,
+  "median_hours_to_activation": 173.39166666666668,
+  "same_day_activation": 0.0024147669136004584,
   "longest_wait_step": "funded",
-  "longest_wait_hours": 70.36833333333334
+  "longest_wait_hours": 70.37569444444445
  },
  "gender": {
-  "activation_women": 0.326397333693645,
-  "activation_men": 0.4005856930307253,
-  "ratio": 0.81480027712475,
+  "activation_women": 0.3297302166373913,
+  "activation_men": 0.40412819120043453,
+  "ratio": 0.8159050118675235,
   "steps": [
    {
     "step": "CNIC verified",
     "ratio": 0.9002927541035755,
-    "share_of_gap": 0.5128369220958507
+    "share_of_gap": 0.5162521408140055
    },
    {
     "step": "First cash-in",
-    "ratio": 0.9264343688776938,
-    "share_of_gap": 0.37308350342234803
+    "ratio": 0.9280041079445704,
+    "share_of_gap": 0.36724711107651137
    },
    {
     "step": "First transaction",
-    "ratio": 0.9867846364924007,
-    "share_of_gap": 0.06495443106290648
+    "ratio": 0.9864511229298625,
+    "share_of_gap": 0.06704845759546384
    },
    {
     "step": "Registered",
     "ratio": 0.9899890154926447,
-    "share_of_gap": 0.04912514341889478
+    "share_of_gap": 0.04945229051401928
    }
   ]
  },
  "segments": {
   "best_channel": "Agent-assisted",
-  "best_channel_activation": 0.5692402432453237,
+  "best_channel_activation": 0.5727041798167962,
   "worst_channel": "Paid social",
-  "worst_channel_activation": 0.2649689440993789,
+  "worst_channel_activation": 0.26857142857142857,
   "lowest_province": "GB",
   "lowest_province_activation": 0.30538922155688625,
-  "highest_province": "Punjab",
-  "highest_province_activation": 0.38124872993294046,
+  "highest_province": "Sindh",
+  "highest_province_activation": 0.3870992078460958,
   "small_segments": []
  },
  "retention": {
-  "s1": 0.8507776376628835,
-  "s3": 0.6390194657720681,
-  "s6": 0.4181584716282112,
+  "s1": 0.8491587539563552,
+  "s3": 0.639918054478812,
+  "s6": 0.41861587916559134,
   "by_first_type": {
    "P2P transfer": {
-    "s1": 0.8461538461538461,
-    "s3": 0.6356902212358113,
-    "s6": 0.41630340116310294
+    "s1": 0.8432991846121681,
+    "s3": 0.6363504071176147,
+    "s6": 0.41639007465361694
    },
    "Mobile top-up": {
-    "s1": 0.8185053380782918,
-    "s3": 0.5633164545443309,
-    "s6": 0.31680930500134485
+    "s1": 0.814700250405067,
+    "s3": 0.5624886072149008,
+    "s6": 0.3190744626910383
    },
    "Bill payment": {
-    "s1": 0.89937106918239,
-    "s3": 0.7385439961920242,
-    "s6": 0.5526818052728601
+    "s1": 0.9003934562021122,
+    "s3": 0.7406874310143449,
+    "s6": 0.5540733367995763
    },
    "Merchant payment": {
-    "s1": 0.8613790639514112,
-    "s3": 0.6624635014216481,
-    "s6": 0.43836011700320177
+    "s1": 0.8642149929278642,
+    "s3": 0.6656186322345372,
+    "s6": 0.4339647278984339
    }
   },
   "best_first_type": "Bill payment",
   "worst_first_type": "Mobile top-up",
-  "mau_december": 15104,
-  "returning_december": 12014,
-  "transactions_per_active_user": 8.943410240499427
+  "mau_december": 15406,
+  "returning_december": 12267,
+  "transactions_per_active_user": 9.00875818456545
  },
  "churn_drivers": {
   "First: Mobile top-up": {
-   "risk_ratio": 1.2552258391167819,
-   "ci_low": 1.2067559575410787,
-   "ci_high": 1.3056425347150566,
-   "p_value": 1.122784637015721e-29
+   "risk_ratio": 1.2588334180514142,
+   "ci_low": 1.2102571784779388,
+   "ci_high": 1.309359368060871,
+   "p_value": 1.990320521129886e-30
   },
   "First: Bill payment": {
-   "risk_ratio": 0.6910228853986009,
-   "ci_low": 0.6563737870538487,
-   "ci_high": 0.7275010635143371,
-   "p_value": 4.9619964819122405e-45
+   "risk_ratio": 0.6848807473197706,
+   "ci_low": 0.6505246438064616,
+   "ci_high": 0.7210512968496219,
+   "p_value": 4.1747908136089013e-47
   },
   "First: Merchant payment": {
-   "risk_ratio": 0.9251806943465901,
-   "ci_low": 0.8730826567755657,
-   "ci_high": 0.9803874931530924,
-   "p_value": 0.00854401112970679
+   "risk_ratio": 0.9292808181350248,
+   "ci_low": 0.8771785900138459,
+   "ci_high": 0.9844777891125569,
+   "p_value": 0.012725623224344965
   },
   "Paid social": {
-   "risk_ratio": 1.2169521012583218,
-   "ci_low": 1.1586131392486105,
-   "ci_high": 1.278228570511027,
-   "p_value": 4.735962882049067e-15
+   "risk_ratio": 1.2312956672918633,
+   "ci_low": 1.1725983772238786,
+   "ci_high": 1.2929311942943749,
+   "p_value": 6.886818727220227e-17
   },
   "Referral": {
-   "risk_ratio": 0.9194725728914783,
-   "ci_low": 0.8736621299242073,
-   "ci_high": 0.9676850848199388,
-   "p_value": 0.0012831321479594665
+   "risk_ratio": 0.9349356437086451,
+   "ci_low": 0.8884804472984891,
+   "ci_high": 0.9838198021517509,
+   "p_value": 0.009673271169460209
   },
   "Agent-assisted": {
-   "risk_ratio": 1.1614268692340326,
-   "ci_low": 1.1127419267309064,
-   "ci_high": 1.2122418866175906,
-   "p_value": 7.414435991276914e-12
+   "risk_ratio": 1.1562913816239502,
+   "ci_low": 1.1076187289063584,
+   "ci_high": 1.2071028814562945,
+   "p_value": 3.634006036173501e-11
   },
   "Women": {
-   "risk_ratio": 1.0240734767790813,
-   "ci_low": 0.9869046376856149,
-   "ci_high": 1.062642170070007,
-   "p_value": 0.20726186492817456
+   "risk_ratio": 1.0147968388682982,
+   "ci_low": 0.9779266732119108,
+   "ci_high": 1.0530570976193596,
+   "p_value": 0.43663620358628363
   },
   "Month 2": {
-   "risk_ratio": 0.8996858911094509,
-   "ci_low": 0.8573578662792194,
-   "ci_high": 0.9441036637060428,
-   "p_value": 1.712981902816219e-05
+   "risk_ratio": 0.8770624815931461,
+   "ci_low": 0.8358468665545411,
+   "ci_high": 0.9203104389075714,
+   "p_value": 9.217146181239045e-08
   },
   "Month 3": {
-   "risk_ratio": 0.9092739840577997,
-   "ci_low": 0.8624824831134651,
-   "ci_high": 0.9586040230055034,
-   "p_value": 0.00041811690177639244
+   "risk_ratio": 0.8925897831442037,
+   "ci_low": 0.8468190363855498,
+   "ci_high": 0.940834448377561,
+   "p_value": 2.3291183698520734e-05
   },
   "Month 4+": {
-   "risk_ratio": 0.922403508679778,
-   "ci_low": 0.8841661343982627,
-   "ci_high": 0.962294527830806,
-   "p_value": 0.00018457685403914685
+   "risk_ratio": 0.9075870008534395,
+   "ci_low": 0.8700981477436867,
+   "ci_high": 0.9466910902570851,
+   "p_value": 6.627444692622865e-06
   }
  },
  "channel_value": {
   "best": "Agent-assisted",
-  "best_per_100": 35.155029091740644,
+  "best_per_100": 35.55086940790887,
   "worst": "Paid social",
-  "worst_per_100": 15.90146895120017,
+  "worst_per_100": 16.24131904670941,
   "rows": {
    "Organic": {
-    "activated": 0.33857048019473335,
-    "still_active": 0.6580611762490959,
-    "per_100": 22.28000884401674
+    "activated": 0.34184554104890463,
+    "still_active": 0.6577619820665224,
+    "per_100": 22.485300064093025
    },
    "Paid social": {
-    "activated": 0.2649689440993789,
-    "still_active": 0.600125762105773,
-    "per_100": 15.90146895120017
+    "activated": 0.26857142857142857,
+    "still_active": 0.6047299645051376,
+    "per_100": 16.24131904670941
    },
    "Referral": {
-    "activated": 0.3808709175738725,
-    "still_active": 0.6748391768122337,
-    "per_100": 25.702661648727222
+    "activated": 0.3845256609642302,
+    "still_active": 0.6713994898945597,
+    "per_100": 25.817033262275256
    },
    "Agent-assisted": {
-    "activated": 0.5692402432453237,
-    "still_active": 0.6175780702242092,
-    "per_100": 35.155029091740644
+    "activated": 0.5727041798167962,
+    "still_active": 0.6207544952663228,
+    "per_100": 35.55086940790887
    }
   }
  },
@@ -237,24 +237,24 @@
   "days": 61,
   "srm_chi2": 0.3837873754152824,
   "srm_p": 0.5355832345299438,
-  "baseline": 0.3740075134531424,
+  "baseline": 0.37632246928622193,
   "per_arm": 7525.0,
-  "mde": 0.022220051819236673,
+  "mde": 0.02224487252190034,
   "fraud_upper": 0.006651296663932473,
   "fraud_margin": 0.005,
   "fraud_passes": false,
   "fraud_verified_per_arm": 4618.0,
   "fraud_needed_if_no_rise": 3926,
   "fraud_needed_if_rise_seen": 41618,
-  "control_rate": 0.38079337518365164,
-  "treatment_rate": 0.4105513685045617,
-  "diff": 0.02975799332091006,
-  "ci_low": 0.014140760924011179,
-  "ci_high": 0.04537522571780894,
-  "p_value": 0.00018947081305381182,
-  "relative": 0.07814735040114118,
-  "relative_low": 0.03634698509050893,
-  "relative_high": 0.12163370560245634,
+  "control_rate": 0.38840657139041007,
+  "treatment_rate": 0.41914584159724977,
+  "diff": 0.030739270206839697,
+  "ci_low": 0.015069460510055931,
+  "ci_high": 0.04640907990362346,
+  "p_value": 0.00012168243625049492,
+  "relative": 0.07914199313569759,
+  "relative_low": 0.037988161819584976,
+  "relative_high": 0.12192747873679366,
   "verified_diff": 0.05838816458996554,
   "verified_relative": 0.09992050017944498,
   "fraud_control": 0.008,
@@ -274,65 +274,206 @@
   "interaction_province_holm": 0.5270739179867484,
   "extra_log_odds_women": 0.11933924493264357,
   "log_odds_men": 0.327551589404673,
-  "extra_activations_per_10k": 297.5799332091006,
-  "extra_activations_per_10k_low": 141.40760924011178,
-  "extra_activations_per_10k_high": 453.75225717808945,
+  "extra_activations_per_10k": 307.392702068397,
+  "extra_activations_per_10k_low": 150.6946051005593,
+  "extra_activations_per_10k_high": 464.0907990362346,
   "decision": "ship with a fraud watch"
  },
  "exp2": {
-  "users": 9251,
-  "treatment": 4640,
-  "control": 4611,
-  "srm_chi2": 0.09090909090909091,
-  "srm_p": 0.763024600552995,
-  "theta": 0.5552356865492711,
-  "correlation": 0.5417814423771065,
-  "variance_reduction": 0.293996975750512,
-  "equivalent_sample_factor": 1.4164245274487932,
-  "control_mean": 1.210800260247235,
-  "treatment_mean": 1.3547413793103449,
-  "raw_diff": 0.1439411190631099,
-  "raw_ci_low": 0.058200018702002185,
-  "raw_ci_high": 0.22968221942421763,
-  "raw_p": 0.0010028261825923597,
-  "raw_relative": 0.11888097796883391,
-  "cuped_diff": 0.16018140164829564,
-  "cuped_ci_low": 0.08813838346256785,
-  "cuped_ci_high": 0.23222441983402342,
-  "cuped_p": 1.3245376158149154e-05,
-  "cuped_relative": 0.1322938282286031,
-  "ci_width_ratio": 0.8402390205200422,
-  "other_diff": 0.11603909130340462,
-  "other_ci_low": -0.14690911169235354,
-  "other_ci_high": 0.3789872942991628,
-  "payers_control": 0.47213185859900236,
-  "payers_treatment": 0.49181034482758623,
+  "users": 9297,
+  "treatment": 4664,
+  "control": 4633,
+  "srm_chi2": 0.10336667742282457,
+  "srm_p": 0.7478262951478456,
+  "theta": 0.5177145188098643,
+  "correlation": 0.536552732413971,
+  "variance_reduction": 0.2887602586018182,
+  "equivalent_sample_factor": 1.4059956745866906,
+  "control_mean": 1.176343621843298,
+  "treatment_mean": 1.2920240137221268,
+  "raw_diff": 0.11568039187882873,
+  "raw_ci_low": 0.032813101294606864,
+  "raw_ci_high": 0.1985476824630506,
+  "raw_p": 0.006223193405872321,
+  "raw_relative": 0.0983389459769933,
+  "cuped_diff": 0.1612368627042764,
+  "cuped_ci_low": 0.09135074628481482,
+  "cuped_ci_high": 0.23112297912373797,
+  "cuped_p": 6.187526870569804e-06,
+  "cuped_relative": 0.1370661256713601,
+  "ci_width_ratio": 0.8433498419793642,
+  "other_diff": 0.07904064880218353,
+  "other_ci_low": -0.18446737183616402,
+  "other_ci_high": 0.3425486694405311,
+  "payers_control": 0.4701057630045327,
+  "payers_treatment": 0.475557461406518,
   "decision": "roll out"
  },
  "peeking": {
   "simulations": 2000,
   "days": 61,
   "per_arm_per_day": 123,
-  "baseline": 0.3740075134531424,
-  "lift": 0.022220051819236673,
+  "baseline": 0.37632246928622193,
+  "lift": 0.02224487252190034,
   "critical": 1.959963984540054,
-  "boundary": 2.8867155377774436,
-  "fresh_false_positive_rate": 0.042,
-  "power_fixed": 0.797,
-  "power_boundary": 0.5795,
-  "median_stop_day": 31.0,
+  "boundary": 2.834774707639962,
+  "fresh_false_positive_rate": 0.0375,
+  "power_fixed": 0.7905,
+  "power_boundary": 0.602,
+  "median_stop_day": 30.0,
   "false_positive_rate": {
-   "1": 0.0495,
-   "2": 0.0795,
-   "4": 0.125,
-   "9": 0.179,
-   "61": 0.327
+   "1": 0.064,
+   "2": 0.1045,
+   "4": 0.144,
+   "9": 0.1935,
+   "61": 0.333
+  }
+ },
+ "advanced": {
+  "sequential_design": {
+   "constant": 2.800455395627961,
+   "bounds": [
+    6.51334184298236,
+    4.534458594491811,
+    3.647601106030334,
+    3.1232663134113596,
+    2.7724039055739587,
+    2.517776318065818,
+    2.3219753849072635,
+    2.1658376810033357,
+    2.0891164051801754
+   ],
+   "look_days": [
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56,
+    61
+   ],
+   "tau": 0.02224487252190034,
+   "simulations": 2000,
+   "fixed_false_alarms": 0.054,
+   "fixed_power": 0.7925,
+   "fixed_median_stop_day": 61.0,
+   "naive_false_alarms": 0.3565,
+   "naive_power": 0.8955,
+   "naive_median_stop_day": 14.0,
+   "constant_false_alarms": 0.053,
+   "constant_power": 0.6235,
+   "constant_median_stop_day": 29.0,
+   "obf_false_alarms": 0.0565,
+   "obf_power": 0.78,
+   "obf_median_stop_day": 42.0,
+   "msprt_false_alarms": 0.0115,
+   "msprt_power": 0.5185,
+   "msprt_median_stop_day": 36.0
+  },
+  "replay": {
+   "first_day": "2025-10-01",
+   "last_day": "2025-11-30",
+   "days": 61,
+   "naive_first": "2025-10-05",
+   "always_valid_first": "2025-10-12",
+   "obf_first": "2025-11-05",
+   "final_z": 3.842711578323785,
+   "final_p": 0.00012168243625049492,
+   "obf_looks": 10,
+   "naive_days_early": 56,
+   "always_valid_days_early": 49,
+   "obf_days_early": 25
+  },
+  "bayes": {
+   "p_better": 0.999925,
+   "lift_mean": 0.030730233105343268,
+   "lift_low": 0.015030126079361699,
+   "lift_high": 0.04640408274448726,
+   "p_rise_positive": 0.94606,
+   "p_rise_over_margin": 0.19999,
+   "rise_mean": 0.0032877534516329017,
+   "rise_low": -0.0007239661949029026,
+   "rise_high": 0.007346758409874976,
+   "draws": 200000,
+   "per_install_rise_mean": 0.0025913017489833895,
+   "breakeven_cost": 11.858994467703056
+  },
+  "uplift": {
+   "folds": 2,
+   "users": 9297,
+   "target_share": 0.3,
+   "chosen": "proportional",
+   "chosen_name": "One model, effect proportional to usual use",
+   "observed_kept_two_models": 0.4786668841277802,
+   "observed_kept_proportional": 0.8592690512305322,
+   "top_tenth_effect": 0.5042630261703085,
+   "bottom_tenth_effect": 0.04486436355205192,
+   "reminder_effect": 0.11568039187882873
+  },
+  "adjustment": {
+   "cuped_variance_reduction": 0.2887602586018182,
+   "lin_variance_reduction": 0.33976384187610253,
+   "lin_equivalent_users": 1.514609564616338,
+   "lin_diff": 0.15170117565939517,
+   "lin_low": 0.08437627744267354,
+   "lin_high": 0.2190260738761168
+  },
+  "per_transaction": {
+   "control_share": 0.1721578165966453,
+   "treatment_share": 0.18384843030173598,
+   "naive_se": 0.0030132772910210106,
+   "delta_se": 0.004493139505436987,
+   "shuffle_se": 0.004578734921883106,
+   "naive_too_small": 1.4911138509640922
+  },
+  "follow_ups": {
+   "first_stage_f": 7.487961078657284,
+   "extra_october_bills": 0.11568039187882873,
+   "churn_ratio": 1.0017665290215378,
+   "churn_ratio_low": 0.8938577784610947,
+   "churn_ratio_high": 1.122702294313075,
+   "churn_ratio_p": 0.9757866555197886,
+   "december": 0.02504412381699611,
+   "december_low": 0.010859854028786234,
+   "december_high": 0.03922839360520599,
+   "december_p": 0.000542831253960692,
+   "later": -0.1484939221536603,
+   "later_low": -0.6920217064359787,
+   "later_high": 0.3950338621286581,
+   "later_p": 0.5922896068289402,
+   "per_bill": -1.2836568042508245,
+   "per_bill_low": -6.435241903510083,
+   "per_bill_high": 3.8679282950084337,
+   "per_bill_p": 0.6252820837817828
+  },
+  "launch": {
+   "raw_did": 0.07491465389940377,
+   "did": 0.074948624369927,
+   "did_low": 0.05510320712323322,
+   "did_high": 0.09479404161662078,
+   "did_p": 1.341064499554671e-13,
+   "pretrend_chi2": 10.764459108621162,
+   "pretrend_p": 0.05625532196434823,
+   "pretrend_terms": 5,
+   "placebo_largest": 0.09018705708852384,
+   "placebo_significant": 0,
+   "placebos": 5,
+   "rank_among_placebos": 1,
+   "time_placebo": 0.033906447472837595,
+   "time_placebo_p": 0.02520773260339625,
+   "accounts": 41821,
+   "sindh_before": 0.7378223495702005,
+   "sindh_after": 0.8063484813884448,
+   "other_before": 0.7480122707068178,
+   "other_after": 0.7416237486256583
   }
  },
  "recovery": {
-  "quantities": 58,
-  "covered": 54,
-  "share_covered": 0.9310344827586207,
+  "quantities": 69,
+  "covered": 64,
+  "share_covered": 0.927536231884058,
   "max_abs_distance_se": 2.9779844228179857,
   "by_group": {
    "Funnel step models (log-odds)": {
@@ -350,6 +491,14 @@
    "Experiment 2: bill-payment reminder": {
     "covered": 2,
     "quantities": 2
+   },
+   "Second layer: follow-ups and adjustment": {
+    "covered": 4,
+    "quantities": 4
+   },
+   "Sindh launch: difference-in-differences": {
+    "covered": 6,
+    "quantities": 7
    }
   },
   "misses": [
@@ -376,17 +525,56 @@
     "planted": 0.3,
     "estimate": 0.11933924493264357,
     "distance_se": -2.0499558857389273
+   },
+   {
+    "quantity": "Sindh launch: difference-in-differences - Placebo: Sindh from April (months before July only)",
+    "planted": 0.0,
+    "estimate": 0.033906447472837595,
+    "distance_se": 2.238204342615514
    }
+  ]
+ },
+ "uplift_check": {
+  "target_share": 0.3,
+  "oracle_kept": 0.7660264909235357,
+  "random_kept": 0.3,
+  "spearman_two_models": 0.211057756883983,
+  "spearman_proportional": 0.4761714632350999,
+  "true_kept_two_models": 0.49410863488451867,
+  "true_kept_proportional": 0.6190253632656393,
+  "tenth_true": [
+   0.5531570860215054,
+   0.2982898515053763,
+   0.22232115365591398,
+   0.17467498342303553,
+   0.1321814564516129,
+   0.11379634001075269,
+   0.08877079794402583,
+   0.0671603504483871,
+   0.04834819193763441,
+   0.03600347052744887
+  ],
+  "tenth_predicted": [
+   0.4992298983749669,
+   0.24736894686829697,
+   0.17716674027350637,
+   0.1364684571690142,
+   0.10880700552427444,
+   0.08769238862067084,
+   0.07145273345297794,
+   0.0583023196909471,
+   0.04679885616728594,
+   0.033267486820138366
   ]
  },
  "repeats": {
   "exp1_ate": {
    "quantity": "Experiment 1: effect on activation within 30 days",
    "runs": 20,
-   "planted": 0.03854573806874553,
-   "estimate_mean": 0.03858313127880233,
-   "estimate_sd": 0.005180401341818981,
-   "se_mean": 0.00803599027386703,
+   "planted": 0.03937679162772117,
+   "estimate_mean": 0.039597065680468016,
+   "estimate_sd": 0.005278902302422253,
+   "se_mean": 0.008061351244917818,
    "coverage": 1.0,
    "flag": "significant",
    "flag_share": 1.0
@@ -438,21 +626,54 @@
   "exp2_raw": {
    "quantity": "Experiment 2: effect on bill payments per user (raw)",
    "runs": 20,
-   "planted": 0.17591848372649344,
-   "estimate_mean": 0.17184267324679733,
-   "estimate_sd": 0.046648288309066845,
-   "se_mean": 0.042799357534785865,
-   "coverage": 0.9,
+   "planted": 0.1758785530968521,
+   "estimate_mean": 0.1710821601455485,
+   "estimate_sd": 0.04131884674778994,
+   "se_mean": 0.04289586160052918,
+   "coverage": 0.95,
    "flag": "significant",
    "flag_share": 1.0
   },
   "exp2_cuped": {
    "quantity": "Experiment 2: effect on bill payments per user (CUPED)",
    "runs": 20,
-   "planted": 0.17591848372649344,
-   "estimate_mean": 0.1777108448729692,
-   "estimate_sd": 0.039823320297101304,
-   "se_mean": 0.03592547350933818,
+   "planted": 0.1758785530968521,
+   "estimate_mean": 0.17277937965701243,
+   "estimate_sd": 0.032640658081205566,
+   "se_mean": 0.0360833688343259,
+   "coverage": 0.95,
+   "flag": "significant",
+   "flag_share": 1.0
+  },
+  "exp2_lin": {
+   "quantity": "Experiment 2: effect on bill payments per user (regression-adjusted)",
+   "runs": 20,
+   "planted": 0.1758785530968521,
+   "estimate_mean": 0.17093747748589372,
+   "estimate_sd": 0.034738316570496496,
+   "se_mean": 0.03458323258297469,
+   "coverage": 0.95,
+   "flag": "significant",
+   "flag_share": 1.0
+  },
+  "exp2_later": {
+   "quantity": "Experiment 2: effect on November-December transactions",
+   "runs": 20,
+   "planted": 0.0,
+   "estimate_mean": 0.02630714119459503,
+   "estimate_sd": 0.31031373027928016,
+   "se_mean": 0.27890948663179904,
+   "coverage": 0.95,
+   "flag": "significant (a false alarm)",
+   "flag_share": 0.05
+  },
+  "launch_did": {
+   "quantity": "Sindh launch: effect on first cash-in (difference-in-differences)",
+   "runs": 20,
+   "planted": 0.06785065372522389,
+   "estimate_mean": 0.07061218912844369,
+   "estimate_sd": 0.008987739358135866,
+   "se_mean": 0.01004923055966796,
    "coverage": 0.95,
    "flag": "significant",
    "flag_share": 1.0

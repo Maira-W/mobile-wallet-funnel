@@ -7,8 +7,9 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy import stats as st
 
-from . import config, experiments, simulate, stats
+from . import advanced, config, experiments, simulate, stats
 
 STEP_TABLE = {"registered": "STEP1", "verified": "STEP2", "funded": "STEP3", "activated": "STEP4"}
 PROVINCE_LONG = {short: long for long, short in config.PROVINCE_SHORT.items()}
@@ -85,12 +86,59 @@ def table(results: dict, truth: dict) -> pd.DataFrame:
                           ("CUPED (September bill payments)", "Effect on bill payments per user, CUPED")):
         m = metrics[(metrics["role"] == "primary") & (metrics["method"] == method)].iloc[0]
         rows.append(_row(group, label, truth["exp2_true_ate_bills"], m["diff"], m["ci_low"], m["ci_high"], m["se"]))
+    if "adjustment" not in results:                       # a first-layer run only
+        return pd.DataFrame(rows)
+
+    group = "Second layer: follow-ups and adjustment"
+    lin = results["adjustment"].set_index("estimator").loc["Regression adjustment (Lin)"]
+    rows.append(_row(group, "Experiment 2: effect on bill payments, regression-adjusted", truth["exp2_true_ate_bills"], lin["diff"],
+                     lin["ci_low"], lin["ci_high"], lin["se"]))
+    follow = results["follow_ups"]
+    churn = follow[follow["measure"] == "risk ratio"].iloc[0]
+    rows.append(_row(group, "Experiment 1: monthly churn of treatment-arm users against control (risk ratio)", truth["exp1_true_churn_ratio"],
+                     churn["estimate"], churn["ci_low"], churn["ci_high"], churn["se"], log_scale=True))
+    for question, label in (("Experiment 2: transactions in November and December per user", "Experiment 2: effect on November-December transactions"),
+                            ("Experiment 2: later transactions per extra October bill payment (instrumental variable)",
+                             "Experiment 2: later transactions per extra bill payment")):
+        r = follow[follow["question"] == question].iloc[0]
+        rows.append(_row(group, label, truth["exp2_true_later_effect"], r["estimate"], r["ci_low"], r["ci_high"], r["se"]))
+
+    group = "Sindh launch: difference-in-differences"
+    for r in results["launch_estimates"].itertuples():
+        planted = truth["launch_true_att"] if r.kind == "estimate" else truth["launch_true_placebo"]
+        rows.append(_row(group, r.test, planted, r.estimate, r.ci_low, r.ci_high, r.se))
     return pd.DataFrame(rows)
+
+
+def uplift_check(predictions: pd.DataFrame, latent: pd.DataFrame | None, target: float) -> tuple[pd.DataFrame, dict | None]:
+    """The uplift model against each user's planted uplift: how well it ranks users, and how much of the reminder's true extra
+    bill payments it keeps when only the top share are reminded, against picking at random and against knowing the truth."""
+    if latent is None:
+        return pd.DataFrame(), None
+    p = predictions.merge(latent, on="user_id", how="left")
+    true = p["exp2_true_uplift"].to_numpy()
+    total = true.sum()
+    learners = [c.removeprefix("predicted_") for c in p.columns if c.startswith("predicted_") and c != "predicted_uplift"]
+    orders = {name: np.argsort(-p[f"predicted_{name}"].to_numpy(), kind="stable") for name in learners}
+    by_truth = np.argsort(-true, kind="stable")
+    rows = []
+    for share in np.round(np.arange(0.05, 1.0001, 0.05), 2):
+        k = int(round(share * len(p)))
+        rows.append({"share": share, **{f"{name}_true_kept": true[orders[name][:k]].sum() / total for name in learners},
+                     "oracle_kept": true[by_truth[:k]].sum() / total, "random_kept": share})
+    curve = pd.DataFrame(rows)
+    tenths = p.groupby("tenth").agg(predicted=("predicted_uplift", "mean"), true=("exp2_true_uplift", "mean")).reset_index()
+    at = lambda column: float(np.interp(target, curve["share"], curve[column]))  # noqa: E731
+    return curve, {"target_share": target, "oracle_kept": at("oracle_kept"), "random_kept": target,
+                   **{f"spearman_{name}": float(st.spearmanr(p[f"predicted_{name}"], true)[0]) for name in learners},
+                   **{f"true_kept_{name}": at(f"{name}_true_kept") for name in learners},
+                   "tenth_true": tenths["true"].tolist(), "tenth_predicted": tenths["predicted"].tolist()}
 
 
 REPEAT_FLAGS = {"exp1_ate": "significant", "cnic_women": "significant after Holm", "cnic_men": "significant after Holm",
                 "extra_women": "gender difference significant after Holm", "fraud_rise": "guardrail passed",
-                "exp2_raw": "significant", "exp2_cuped": "significant"}
+                "exp2_raw": "significant", "exp2_cuped": "significant", "exp2_lin": "significant",
+                "exp2_later": "significant (a false alarm)", "launch_did": "significant"}
 
 
 def repeat_run(cal: dict, seed: int, n: int = config.INSTALLS) -> list[dict]:
@@ -118,6 +166,17 @@ def repeat_run(cal: dict, seed: int, n: int = config.INSTALLS) -> list[dict]:
         m = m2[(m2["role"] == "primary") & (m2["method"] == method)].iloc[0]
         out.append((key, f"Experiment 2: effect on bill payments per user ({'CUPED' if 'CUPED' in method else 'raw'})",
                     truth["exp2_true_ate_bills"], m, m["p_value"] < alpha))
+    f = advanced.exp2_frame(users, months)
+    lin = advanced.adjustment(f).set_index("estimator").loc["Regression adjustment (Lin)"]
+    out.append(("exp2_lin", "Experiment 2: effect on bill payments per user (regression-adjusted)", truth["exp2_true_ate_bills"], lin,
+                lin["p_value"] < alpha))
+    treated = f["treated"].to_numpy()
+    later = stats.welch(f.loc[treated, "later_transactions"], f.loc[~treated, "later_transactions"])
+    out.append(("exp2_later", "Experiment 2: effect on November-December transactions", truth["exp2_true_later_effect"], later,
+                later["p_value"] < alpha))
+    did = advanced.did_estimate(users)
+    out.append(("launch_did", "Sindh launch: effect on first cash-in (difference-in-differences)", truth["launch_true_att"], did,
+                did["p_value"] < alpha))
     return [{"seed": seed, "key": key, "quantity": label, "planted": float(planted), "estimate": float(r["diff"]),
              "se": float(r["se"]), "ci_low": float(r["ci_low"]), "ci_high": float(r["ci_high"]),
              "covered": bool(r["ci_low"] <= planted <= r["ci_high"]), "flag": bool(flag)} for key, label, planted, r, flag in out]

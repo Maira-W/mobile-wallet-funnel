@@ -1,19 +1,25 @@
 {
- "exp2_users": 9251,
- "exp2_true_ate_bills": 0.1779932257206274,
- "exp2_true_control_bills": 1.192867699736261,
- "exp2_true_relative": 0.14921455728911184,
+ "exp2_users": 9297,
+ "exp2_true_ate_bills": 0.173494144683603,
+ "exp2_true_control_bills": 1.1630687632746708,
+ "exp2_true_relative": 0.14916929261785233,
+ "exp2_true_later_effect": 0.0,
  "exp1_installs": 15050,
- "exp1_true_rate_control": 0.37469493312589625,
- "exp1_true_ate": 0.0384651108258419,
+ "exp1_true_rate_control": 0.38171293690348274,
+ "exp1_true_ate": 0.03927208878020153,
  "exp1_effect_logit_men": 0.3,
  "exp1_effect_logit_women": 0.6,
  "exp1_true_fraud_control": 0.008,
  "exp1_true_fraud_treated": 0.01,
- "exp1_true_ate_women": 0.05731286643716852,
+ "exp1_true_ate_women": 0.05862338668881474,
  "exp1_true_cnic_lift_women": 0.1176495013581994,
- "exp1_true_ate_men": 0.028640196675673957,
+ "exp1_true_ate_men": 0.029184689274013482,
  "exp1_true_cnic_lift_men": 0.0533972275546582,
+ "exp1_true_churn_ratio": 1.0,
+ "launch_true_att": 0.06797949940096557,
+ "launch_accounts": 4379,
+ "launch_effect_logit": 0.4,
+ "launch_true_placebo": 0.0,
  "calibrated": {
   "step2_female": -0.37558375337991823,
   "female_share_installs": 0.34468065992489283,
@@ -25,7 +31,7 @@
    "Azad Kashmir": 0.017347662624877847,
    "Gilgit-Baltistan": 0.004900731507991174
   },
-  "base_churn": 0.12319666827097535
+  "base_churn": 0.12312413742765782
  },
  "targets": {
   "female_share_accounts": 0.31818918793405965,
@@ -139,6 +145,15 @@
    "month": 10,
    "effect_relative": 0.15,
    "alpha": 0.05
+  },
+  "LAUNCH": {
+   "name": "More cash-in agents in Sindh",
+   "province": "Sindh",
+   "start": "2025-07-01",
+   "effect_logit": 0.4,
+   "last_month": 11,
+   "reference_month": 6,
+   "placebo_month": 4
   }
  }
 }

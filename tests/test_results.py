@@ -66,6 +66,27 @@ def test_on_more_simulated_years_the_methods_are_unbiased_and_their_intervals_ho
         assert part["covered"].mean() >= 0.8, key
 
 
+def test_the_second_layer_tables_agree_with_the_summary(s):
+    a = s["advanced"]
+    designs = read("seq_designs.csv").set_index("rule")
+    assert np.isclose(designs.loc["One look at the end", "false_alarms"], a["sequential_design"]["fixed_false_alarms"])
+    assert abs(designs.loc["One look at the end", "false_alarms"] - 0.05) < 0.015 and designs["false_alarms"].max() > 0.2
+    replay = read("seq_replay.csv")
+    assert (replay["p_always_valid"].diff().dropna() <= 1e-12).all()            # an always-valid p-value never rises
+    assert (replay["p_always_valid"] >= replay["p_naive"] - 1e-9).sum() >= 0.9 * len(replay)
+    assert replay["known"].is_monotonic_increasing and replay["information"].iloc[-1] == 1
+    cells = read("launch_cells.csv")
+    assert cells["accounts"].sum() == a["launch"]["accounts"]
+    estimates = read("launch_estimates.csv")
+    assert np.isclose(estimates.iloc[0]["estimate"], a["launch"]["did"], rtol=1e-5) and len(estimates) == 7
+    adj = read("adjustment.csv").set_index("estimator")
+    assert np.isclose(adj.loc["Regression adjustment (Lin)", "variance_reduction"], a["adjustment"]["lin_variance_reduction"], rtol=1e-4)
+    per = read("per_transaction.csv")
+    assert per["diff"].nunique() == 1 and per.iloc[0]["se"] < per.iloc[1]["se"]
+    curve = read("uplift_check.csv")
+    assert (curve["oracle_kept"] >= curve["proportional_true_kept"] - 1e-9).all() and np.isclose(curve["oracle_kept"].iloc[-1], 1)
+
+
 def test_the_peeking_simulation_keeps_one_look_at_five_percent(s):
     p = read("peeking.csv").set_index("looks")["false_positive_rate"]
     assert abs(p[1] - 0.05) < 0.015 and p.iloc[-1] > 0.2

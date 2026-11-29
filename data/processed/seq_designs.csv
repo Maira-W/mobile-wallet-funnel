@@ -1,0 +1,6 @@
+rule,false_alarms,power,median_stop_day,average_days_run
+One look at the end,0.054,0.7925,61,61
+"Check every day, stop at p < 0.05",0.3565,0.8955,14,22.879
+"Check every day, constant |z| > 2.80",0.053,0.6235,29,41.3275
+"Check weekly, O'Brien-Fleming",0.0565,0.78,42,47.0775
+"Check every day, always-valid p (mSPRT)",0.0115,0.5185,36,47.7645

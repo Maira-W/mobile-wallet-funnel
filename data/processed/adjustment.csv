@@ -1,0 +1,4 @@
+estimator,covariates,diff,se,ci_low,ci_high,p_value,variance_reduction,equivalent_users
+Difference in means,none,0.11568,0.0422744,0.0328131,0.198548,0.00622319,0,1
+CUPED,September bill payments,0.161237,0.0356522,0.0913507,0.231123,6.18753e-06,0.28876,1.406
+Regression adjustment (Lin),"bill payments and transactions in August and September, months since the first transaction, share of months active",0.151701,0.0343501,0.0843763,0.219026,1.00392e-05,0.339764,1.51461

@@ -44,7 +44,33 @@ The real-world anchor is the Findex gap: roughly, among Pakistanis with a phone,
 
 {{finding_peeking}}
 
+{{finding_sequential}}
+
+{{seq_table}}
+
 {{finding_repeats}}
+
+### 7. The fraud trade-off, put in numbers
+
+{{finding_bayes}}
+
+{{bayes_table}}
+
+### 8. Who should get the reminder, and did either change last?
+
+{{finding_uplift}}
+
+{{finding_follow_ups}}
+
+### 9. The Sindh agent launch
+
+{{finding_launch}}
+
+{{launch_table}}
+
+### 10. Analysis defaults
+
+{{finding_adjustment}} {{finding_per_transaction}}
 
 ## Risks, and what would change the advice
 
@@ -52,6 +78,7 @@ The real-world anchor is the Findex gap: roughly, among Pakistanis with a phone,
 - **The effects may fade.** Two months is long enough to see the sign-up effect but not whether the extra users stay; follow the treated cohort's three-month survival against the control cohort's.
 - {{risk_women}}
 - **Channel costs.** The channel advice assumes similar cost per install; with real costs, compare the cost per user still active after three months.
+- **The Sindh estimate rests on one province.** Something else that changed in Sindh in July would be counted as the agents' effect; a randomised order of rollout removes that doubt.
 
 ## What to measure next
 
@@ -59,4 +86,4 @@ The real-world anchor is the Findex gap: roughly, among Pakistanis with a phone,
 
 ## About the data
 
-The users in this memo are simulated. Their year was built from a model with planted behaviour and four settings tuned to real figures: women's share of accounts and the province mix from the State Bank's branchless-banking statistics ({{quarter_label}}), the active share of accounts more than six months old (also the State Bank), and the women-to-men account ratio among phone owners (Global Findex {{findex_year}}). Because every effect was planted, the analysis could be marked: its 95% intervals covered {{recovered}} of {{quantities}} planted values. The numbers here are a worked example of the decisions, not facts about a real wallet. The [simulation note](simulation_and_data.md) has the details.
+The users in this memo are simulated, and so are both experiments and the Sindh launch. Their year was built from a model with planted behaviour and four settings tuned to real figures: women's share of accounts and the province mix from the State Bank's branchless-banking statistics ({{quarter_label}}), the active share of accounts more than six months old (also the State Bank), and the women-to-men account ratio among phone owners (Global Findex {{findex_year}}). Because every effect was planted, the analysis could be marked: its 95% intervals covered {{recovered}} of {{quantities}} planted values. The numbers here are a worked example of the decisions, not facts about a real wallet. The [simulation note](simulation_and_data.md) has the details.

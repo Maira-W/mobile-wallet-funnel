@@ -1,0 +1,5 @@
+fraud_cost,expected_net,p_positive,loss_if_ship,loss_if_not,decision
+5,177.737,0.958985,1.71555,179.453,ship
+10,48.1722,0.6281,38.7414,86.9136,ship
+20,-210.958,0.21308,242.882,31.9236,do not ship
+50,-988.349,0.059425,1004.62,16.2675,do not ship

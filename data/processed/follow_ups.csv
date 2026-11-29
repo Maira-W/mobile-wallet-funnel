@@ -1,0 +1,5 @@
+question,measure,estimate,ci_low,ci_high,se,p_value,users
+"Experiment 1: do the extra users leave faster? (monthly churn, treatment against control)",risk ratio,1.00177,0.893858,1.1227,0.0581508,0.975787,5171
+Experiment 1: share of installs transacting in December,difference in shares,0.0250441,0.0108599,0.0392284,0.00723701,0.000542831,15050
+Experiment 2: transactions in November and December per user,difference in means,-0.148494,-0.692022,0.395034,0.277279,0.59229,9297
+Experiment 2: later transactions per extra October bill payment (instrumental variable),ratio,-1.28366,-6.43524,3.86793,2.62841,0.625282,9297

@@ -11,9 +11,12 @@ matches real Pakistani figures (calibrate.py reads those from the State Bank and
 Two experiments run inside it, as a product team would run them, with effects planted so that the analysis can be checked:
   1. a simpler CNIC check for people installing in September and October (randomised at install);
   2. a bill-payment reminder for users already active in September (randomised by user, measured in October).
+A third change was not randomised: more cash-in agents in Sindh from 1 July, which makes a first cash-in more likely for
+accounts verified there from that day on.
 
-Outputs: in data/interim (not stored in the repository, since a run rebuilds them), users (one row per install) and months (one
-row per activated user and calendar month with at least one transaction); in data/processed, simulation.json (the planted and
+Outputs: in data/interim (not stored in the repository, since a run rebuilds them), users (one row per install), months (one
+row per activated user and calendar month with at least one transaction) and latent (each reminder user's own planted effect,
+read only by the checks); in data/processed, simulation.json (the planted and
 calibrated values, and the effects they imply, which the checks compare the analysis with), calibration.csv (each real target
 next to what the simulated app achieved) and the real State Bank and Findex figures. The analysis reads only users and months.
 """
@@ -53,15 +56,20 @@ def _by_channel(table: dict, channel: np.ndarray) -> np.ndarray:
     return np.array([table[c] for c in config.CHANNELS])[channel]
 
 
-def step_logits(channel, female, province, treated, step2_female: float) -> list[np.ndarray]:
-    """The log-odds of each of the four steps, given the step before, from a person's channel, gender, province and experiment arm."""
+def step_logits(channel, female, province, treated, step2_female: float, launched=0) -> list[np.ndarray]:
+    """The log-odds of each of the four steps, given the step before, from a person's channel, gender, province and experiment arm;
+    `launched` marks accounts verified in Sindh after the agent launch, whose first cash-in is more likely."""
     z1 = config.STEP1["intercept"] + _by_channel(config.STEP1["channel"], channel) + config.STEP1["female"] * female
     z2 = (config.STEP2["intercept"] + _by_channel(config.STEP2["channel"], channel) + step2_female * female
           + treated * (config.EXP1["effect_logit"] + config.EXP1["extra_female_logit"] * female))
     z3 = (config.STEP3["intercept"] + _by_channel(config.STEP3["channel"], channel) + config.STEP3["female"] * female
-          + np.array([config.STEP3["province"][p] for p in config.PROVINCES])[province])
+          + np.array([config.STEP3["province"][p] for p in config.PROVINCES])[province] + config.LAUNCH["effect_logit"] * launched)
     z4 = config.STEP4["intercept"] + _by_channel(config.STEP4["channel"], channel) + config.STEP4["female"] * female
     return [z1, z2, z3, z4]
+
+
+LAUNCH_PROVINCE = config.PROVINCES.index(config.LAUNCH["province"])
+LAUNCH_START = pd.Timestamp(config.LAUNCH["start"])
 
 
 def _delays(key: str, rng: np.random.Generator, size: int) -> np.ndarray:
@@ -146,6 +154,8 @@ def funnel(step2_female: float, female_share: float, province_mix: dict, n: int 
     reached = np.ones(n, dtype=bool)
     steps = {}
     for key, z in zip(config.STEP_KEYS[1:], zs):
+        if key == "funded":             # the Sindh launch acts on the first cash-in of accounts verified from its start
+            z = z + config.LAUNCH["effect_logit"] * ((province == LAUNCH_PROVINCE) & (previous >= LAUNCH_START).to_numpy())
         takes = rng.random(n) < expit(z)
         at = (previous + pd.to_timedelta(_delays(key, rng, n), unit="D").to_numpy()).dt.floor("s")
         reached = reached & takes & (at < cut).to_numpy()
@@ -240,8 +250,12 @@ def _experiment2(users: pd.DataFrame, months: pd.DataFrame, use: dict, seed: int
     months.loc[in_month, "transactions"] += add
     # a user's expected bill payments in a month they are active: E[max(1, Poisson(rate))] = rate + exp(-rate), times their bill share
     control_mean = float(((use["rate"][eligible] + np.exp(-use["rate"][eligible])) * bill_pref * active_then).mean())
-    return {"exp2_users": int(len(eligible)), "exp2_true_ate_bills": float(expected_extra.mean()),
-            "exp2_true_control_bills": control_mean, "exp2_true_relative": float(expected_extra.mean()) / control_mean}
+    truth = {"exp2_users": int(len(eligible)), "exp2_true_ate_bills": float(expected_extra.mean()),
+             "exp2_true_control_bills": control_mean, "exp2_true_relative": float(expected_extra.mean()) / control_mean,
+             "exp2_true_later_effect": 0.0}       # the reminder acts in October only: November and December are untouched
+    # each user's own planted effect: the extra October bill payments the reminder would bring them (for the uplift check)
+    latent = pd.DataFrame({"user_id": ids, "exp2_true_uplift": expected_extra})
+    return truth, latent
 
 
 def _experiment1_truth(users: pd.DataFrame, step2_female: float) -> dict:
@@ -252,9 +266,10 @@ def _experiment1_truth(users: pd.DataFrame, step2_female: float) -> dict:
     province = exp["province"].map({p: i for i, p in enumerate(config.PROVINCES)}).to_numpy()
     female = exp["female"].to_numpy()
     reach = within_install_window()[-1]
+    launched = (province == LAUNCH_PROVINCE).astype(float)          # every install in the experiment came after the Sindh launch
 
     def activation(treated: int) -> np.ndarray:
-        zs = step_logits(channel, female, province, np.full(len(exp), treated), step2_female)
+        zs = step_logits(channel, female, province, np.full(len(exp), treated), step2_female, launched)
         return np.prod([expit(z) for z in zs], axis=0) * reach
 
     p_c, p_t = activation(0), activation(1)
@@ -268,7 +283,26 @@ def _experiment1_truth(users: pd.DataFrame, step2_female: float) -> dict:
     for name, mask in (("women", female == 1), ("men", female == 0)):
         out[f"exp1_true_ate_{name}"] = float((p_t - p_c)[mask].mean())
         out[f"exp1_true_cnic_lift_{name}"] = float(cnic_lift[mask & registered].mean())
+    out["exp1_true_churn_ratio"] = 1.0              # the arm plays no part in churn: only the first transaction, channel and gender do
     return out
+
+
+def launch_sample(users: pd.DataFrame) -> pd.DataFrame:
+    """The accounts the launch analysis uses: verified from January to November, so that each had 30 days to cash in."""
+    v = users[users["verified_at"].notna()]
+    return v[v["verified_at"].dt.month <= config.LAUNCH["last_month"]]
+
+
+def _launch_truth(users: pd.DataFrame, step2_female: float) -> dict:
+    """The planted effect of the Sindh launch on the chance of a first cash-in, averaged over the accounts it reached in the
+    analysis sample (verified in Sindh from the launch to the end of November)."""
+    v = launch_sample(users)
+    part = v[(v["province"] == config.LAUNCH["province"]) & (v["verified_at"] >= LAUNCH_START)]
+    channel = part["channel"].map({c: i for i, c in enumerate(config.CHANNELS)}).to_numpy()
+    zero = np.zeros(len(part))
+    z3 = step_logits(channel, part["female"].to_numpy(), np.full(len(part), LAUNCH_PROVINCE), zero, step2_female)[2]
+    return {"launch_true_att": float((expit(z3 + config.LAUNCH["effect_logit"]) - expit(z3)).mean()), "launch_accounts": int(len(part)),
+            "launch_effect_logit": config.LAUNCH["effect_logit"], "launch_true_placebo": 0.0}
 
 
 # ---------------------------------------------------------------------------
@@ -292,11 +326,18 @@ def calibrate_parameters(n: int = config.INSTALLS, seed: int = config.SEED) -> t
     return Calibrated(step2_female, female_share, t["province_mix"], base_churn), t
 
 
-def simulate(cal: Calibrated, n: int = config.INSTALLS, seed: int = config.SEED) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def simulate_with_latent(cal: Calibrated, n: int = config.INSTALLS, seed: int = config.SEED):
+    """The simulated year (users, months), its truth (planted effects), and each reminder user's own planted uplift."""
     users = funnel(cal.step2_female, cal.female_share_installs, cal.province_mix, n, seed)
     use = _usage(users, cal.base_churn, seed)
     months = _months(use)
-    truth = {**_experiment2(users, months, use, seed), **_experiment1_truth(users, cal.step2_female)}
+    exp2_truth, latent = _experiment2(users, months, use, seed)
+    truth = {**exp2_truth, **_experiment1_truth(users, cal.step2_female), **_launch_truth(users, cal.step2_female)}
+    return users, months, truth, latent
+
+
+def simulate(cal: Calibrated, n: int = config.INSTALLS, seed: int = config.SEED) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    users, months, truth, _ = simulate_with_latent(cal, n, seed)
     return users, months, truth
 
 
@@ -340,10 +381,11 @@ def run(n: int = config.INSTALLS, seed: int = config.SEED, interim=None, process
     interim.mkdir(parents=True, exist_ok=True)
     processed.mkdir(parents=True, exist_ok=True)
     cal, t = calibrate_parameters(n, seed)
-    users, months, truth = simulate(cal, n, seed)
+    users, months, truth, latent = simulate_with_latent(cal, n, seed)
     gz = {"method": "gzip", "mtime": 0}                         # no timestamp in the file, so the same run gives the same bytes
     users.to_csv(interim / "users.csv.gz", index=False, lineterminator="\n", compression=gz)
     months.to_csv(interim / "months.csv.gz", index=False, lineterminator="\n", compression=gz)
+    latent.to_csv(interim / "latent.csv.gz", index=False, lineterminator="\n", compression=gz, float_format="%.6g")
     table = calibration_table(users, months, cal, t)
     table.to_csv(processed / "calibration.csv", index=False, lineterminator="\n", float_format="%.6g")
     national, provinces = calibrate.sbp_tables()                # the real figures, kept for the documents and the dashboard
@@ -353,7 +395,7 @@ def run(n: int = config.INSTALLS, seed: int = config.SEED, interim=None, process
     truth.update(calibrated=asdict(cal), targets=t, n_installs=n, seed=seed,
                  within_install_window=list(within_install_window()),
                  planted={"STEP1": config.STEP1, "STEP2": config.STEP2, "STEP3": config.STEP3, "STEP4": config.STEP4,
-                          "CHURN_FACTOR": config.CHURN_FACTOR, "EXP1": config.EXP1, "EXP2": config.EXP2})
+                          "CHURN_FACTOR": config.CHURN_FACTOR, "EXP1": config.EXP1, "EXP2": config.EXP2, "LAUNCH": config.LAUNCH})
     (processed / "simulation.json").write_text(json.dumps(truth, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"[simulate] {len(users):,} installs, {users['verified_at'].notna().sum():,} verified accounts, "
           f"{users['activated_at'].notna().sum():,} activated users, {len(months):,} active user-months; "
@@ -372,3 +414,8 @@ def load(folder=None) -> tuple[pd.DataFrame, pd.DataFrame]:
 def load_truth(folder=None) -> dict:
     """The planted and calibrated values of the simulated app (data/processed/simulation.json)."""
     return json.loads(((folder or config.PROCESSED) / "simulation.json").read_text(encoding="utf-8"))
+
+
+def load_latent(folder=None) -> pd.DataFrame:
+    """Each reminder user's planted uplift (data/interim/latent.csv.gz): only the checks read it, never the analysis."""
+    return pd.read_csv((folder or config.INTERIM) / "latent.csv.gz")

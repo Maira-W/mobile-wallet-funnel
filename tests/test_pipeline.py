@@ -34,7 +34,7 @@ def test_the_figures_dashboard_and_documents_can_be_made_from_any_run(small_run,
                         ("DASHBOARD", tmp_path / "dashboard"), ("ROOT", tmp_path)):
         monkeypatch.setattr(config, name, value)
     report.run()
-    assert len(list((tmp_path / "docs" / "figures").glob("*.png"))) == 15
+    assert len(list((tmp_path / "docs" / "figures").glob("*.png"))) == 22
     assert (tmp_path / "dashboard" / "dashboard.html").stat().st_size > 100_000 and (tmp_path / "index.html").exists()
     readme = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "{{" not in readme and "15,000 installs" in readme

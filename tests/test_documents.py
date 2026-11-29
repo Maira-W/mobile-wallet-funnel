@@ -21,7 +21,7 @@ def test_no_placeholder_is_left_and_every_local_link_and_figure_exists():
         for link in re.findall(r"\]\(([^)#\s]+)\)", text):
             if not link.startswith("http"):
                 assert (path.parent / link).exists(), f"{path.name} links to {link}, which does not exist"
-    assert len(list(config.FIGURES.glob("*.png"))) == 15
+    assert len(list(config.FIGURES.glob("*.png"))) == 22
 
 
 def test_a_placeholder_without_a_value_is_an_error():
