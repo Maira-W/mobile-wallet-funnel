@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# The simulated users and their months are rebuilt by `python -m walletfunnel simulate` in under a minute from a fixed seed,
+# so they are not stored; every table the documents use is in data/processed.
+data/interim/
+
+# Local scratch work
+_local/

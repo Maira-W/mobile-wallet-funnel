@@ -1,0 +1,141 @@
+seed,key,quantity,planted,estimate,se,ci_low,ci_high,covered,flag
+1001,exp1_ate,Experiment 1: effect on activation within 30 days,0.0383317,0.035224,0.00798128,0.0195809,0.050867,True,True
+1001,cnic_women,Experiment 1: effect on the CNIC step for women,0.118004,0.106499,0.0141882,0.0786912,0.134308,True,True
+1001,cnic_men,Experiment 1: effect on the CNIC step for men,0.0533808,0.0559957,0.00942557,0.0375219,0.0744694,True,True
+1001,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.198393,0.0873172,0.0272548,0.369532,True,False
+1001,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00080818,0.00199362,-0.00309923,0.00471559,True,True
+1001,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.175486,0.171752,0.0428537,0.0877489,0.255755,True,True
+1001,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.175486,0.198473,0.036058,0.127791,0.269154,True,True
+1002,exp1_ate,Experiment 1: effect on activation within 30 days,0.038373,0.0522672,0.00802482,0.0365389,0.0679956,True,True
+1002,cnic_women,Experiment 1: effect on the CNIC step for women,0.118344,0.134558,0.014159,0.106807,0.162309,True,True
+1002,cnic_men,Experiment 1: effect on the CNIC step for men,0.0535142,0.0575333,0.00957689,0.038763,0.0763037,True,True
+1002,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.383044,0.0888572,0.208887,0.557201,True,True
+1002,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00256862,0.00181925,-0.000997042,0.00613428,True,False
+1002,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.17193,0.209471,0.0423572,0.126442,0.292501,True,True
+1002,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.17193,0.192846,0.0355415,0.123177,0.262516,True,True
+1003,exp1_ate,Experiment 1: effect on activation within 30 days,0.0387084,0.038925,0.00807986,0.0230888,0.0547613,True,True
+1003,cnic_women,Experiment 1: effect on the CNIC step for women,0.117201,0.131561,0.013809,0.104495,0.158626,True,True
+1003,cnic_men,Experiment 1: effect on the CNIC step for men,0.0533796,0.0590712,0.0096037,0.0402483,0.0778942,True,True
+1003,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.330335,0.0891267,0.15565,0.50502,True,True
+1003,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00266266,0.00195278,-0.00116472,0.00649005,True,False
+1003,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.176566,0.115276,0.0420152,0.0329175,0.197635,True,True
+1003,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.176566,0.115175,0.0356418,0.0453095,0.185041,True,True
+1004,exp1_ate,Experiment 1: effect on activation within 30 days,0.0384519,0.0393891,0.00804714,0.023617,0.0551612,True,True
+1004,cnic_women,Experiment 1: effect on the CNIC step for women,0.118148,0.119924,0.0139075,0.0926659,0.147182,True,True
+1004,cnic_men,Experiment 1: effect on the CNIC step for men,0.0534931,0.0443665,0.00962063,0.0255105,0.0632226,True,True
+1004,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.348971,0.0889164,0.174698,0.523244,True,True
+1004,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,-0.00020103,0.00218738,-0.00448822,0.00408616,True,True
+1004,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.172791,0.196303,0.043163,0.111694,0.280912,True,True
+1004,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.172791,0.200388,0.0360052,0.12981,0.270966,True,True
+1005,exp1_ate,Experiment 1: effect on activation within 30 days,0.0386702,0.0325289,0.00799916,0.0168509,0.048207,True,True
+1005,cnic_women,Experiment 1: effect on the CNIC step for women,0.118917,0.112216,0.0137471,0.0852721,0.13916,True,True
+1005,cnic_men,Experiment 1: effect on the CNIC step for men,0.0534458,0.0546615,0.00947312,0.0360945,0.0732284,True,True
+1005,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.237168,0.0882633,0.0641746,0.41016,True,True
+1005,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,6.45392e-05,0.00220626,-0.00425964,0.00438872,True,True
+1005,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.173278,0.177799,0.042434,0.0946185,0.260979,True,True
+1005,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.173278,0.178638,0.0359382,0.108191,0.249084,True,True
+1006,exp1_ate,Experiment 1: effect on activation within 30 days,0.0385655,0.0430166,0.00799686,0.027343,0.0586901,True,True
+1006,cnic_women,Experiment 1: effect on the CNIC step for women,0.117583,0.125081,0.0137756,0.0980818,0.152081,True,True
+1006,cnic_men,Experiment 1: effect on the CNIC step for men,0.0533621,0.0516518,0.00939793,0.0332322,0.0700714,True,True
+1006,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.369912,0.0886043,0.196251,0.543573,True,True
+1006,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00215102,0.00202275,-0.00181351,0.00611554,True,False
+1006,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.176214,0.179223,0.043789,0.0933865,0.265059,True,True
+1006,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.176214,0.197367,0.0365147,0.12579,0.268944,True,True
+1007,exp1_ate,Experiment 1: effect on activation within 30 days,0.0385241,0.0403399,0.00801808,0.0246247,0.056055,True,True
+1007,cnic_women,Experiment 1: effect on the CNIC step for women,0.118073,0.114797,0.0141039,0.0871544,0.142441,True,True
+1007,cnic_men,Experiment 1: effect on the CNIC step for men,0.0535866,0.0471167,0.00956363,0.0283723,0.0658611,True,True
+1007,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.305715,0.0877416,0.133745,0.477685,True,True
+1007,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,-0.000947719,0.00191859,-0.00470809,0.00281265,True,True
+1007,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.173661,0.179537,0.0417514,0.0976949,0.261379,True,True
+1007,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.173661,0.175882,0.0355643,0.106168,0.245596,True,True
+1008,exp1_ate,Experiment 1: effect on activation within 30 days,0.0386438,0.0298513,0.00806272,0.0140486,0.0456539,True,True
+1008,cnic_women,Experiment 1: effect on the CNIC step for women,0.117873,0.103898,0.0139427,0.0765705,0.131225,True,True
+1008,cnic_men,Experiment 1: effect on the CNIC step for men,0.0534048,0.0618845,0.00965177,0.0429674,0.0808017,True,True
+1008,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.178986,0.0879941,0.00652036,0.351451,True,False
+1008,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00134896,0.00231692,-0.00319212,0.00589004,True,False
+1008,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.171147,0.139113,0.0424964,0.0558104,0.222415,True,True
+1008,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.171147,0.150446,0.0354835,0.0808901,0.220001,True,True
+1009,exp1_ate,Experiment 1: effect on activation within 30 days,0.0386814,0.0332764,0.00808781,0.0174246,0.0491282,True,True
+1009,cnic_women,Experiment 1: effect on the CNIC step for women,0.118441,0.0975246,0.0138132,0.0704511,0.124598,True,True
+1009,cnic_men,Experiment 1: effect on the CNIC step for men,0.0534676,0.0454875,0.00960397,0.0266641,0.0643109,True,True
+1009,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.238509,0.0885846,0.0648862,0.412131,True,True
+1009,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00119857,0.00205296,-0.00282516,0.0052223,True,True
+1009,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.176512,0.197325,0.0438278,0.111413,0.283237,True,True
+1009,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.176512,0.208526,0.0362303,0.137507,0.279546,True,True
+1010,exp1_ate,Experiment 1: effect on activation within 30 days,0.038434,0.0340164,0.00800275,0.0183313,0.0497015,True,True
+1010,cnic_women,Experiment 1: effect on the CNIC step for women,0.118028,0.118698,0.0138949,0.0914648,0.145932,True,True
+1010,cnic_men,Experiment 1: effect on the CNIC step for men,0.0534337,0.0382241,0.00948853,0.0196269,0.0568212,True,True
+1010,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.380502,0.0879356,0.208152,0.552853,True,True
+1010,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00178748,0.00199052,-0.00211387,0.00568882,True,False
+1010,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.174779,0.202028,0.0424475,0.118822,0.285235,True,True
+1010,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.174779,0.187176,0.0360008,0.116607,0.257746,True,True
+1011,exp1_ate,Experiment 1: effect on activation within 30 days,0.0386444,0.0401257,0.0080042,0.0244377,0.0558136,True,True
+1011,cnic_women,Experiment 1: effect on the CNIC step for women,0.118161,0.137805,0.0137015,0.110951,0.164659,True,True
+1011,cnic_men,Experiment 1: effect on the CNIC step for men,0.0532591,0.0590542,0.00959981,0.0402389,0.0778694,True,True
+1011,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.377295,0.0882229,0.204381,0.550209,True,True
+1011,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00212496,0.00204117,-0.00187566,0.00612559,True,False
+1011,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.178737,0.171156,0.0442136,0.0844872,0.257825,True,True
+1011,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.178737,0.132234,0.0369888,0.0597277,0.20474,True,True
+1012,exp1_ate,Experiment 1: effect on activation within 30 days,0.0386167,0.0451636,0.00799934,0.0294852,0.060842,True,True
+1012,cnic_women,Experiment 1: effect on the CNIC step for women,0.117924,0.128954,0.0139111,0.101689,0.156219,True,True
+1012,cnic_men,Experiment 1: effect on the CNIC step for men,0.0535333,0.0547518,0.00969173,0.0357564,0.0737473,True,True
+1012,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.342392,0.0883127,0.169302,0.515482,True,True
+1012,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00328018,0.00209662,-0.000829123,0.00738948,True,False
+1012,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.175891,0.185941,0.0437977,0.100087,0.271794,True,True
+1012,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.175891,0.223462,0.0369143,0.151102,0.295822,True,True
+1013,exp1_ate,Experiment 1: effect on activation within 30 days,0.038428,0.0392935,0.00809425,0.0234291,0.055158,True,True
+1013,cnic_women,Experiment 1: effect on the CNIC step for women,0.117727,0.0990979,0.014182,0.0713017,0.126894,True,True
+1013,cnic_men,Experiment 1: effect on the CNIC step for men,0.0534602,0.0691858,0.00944237,0.0506791,0.0876925,True,True
+1013,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.11264,0.0900219,-0.0637999,0.289079,False,False
+1013,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.000850076,0.00212843,-0.00332156,0.00502171,True,True
+1013,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.178191,0.105485,0.0415533,0.0240317,0.186939,True,True
+1013,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.178191,0.13023,0.0352842,0.0610655,0.199395,True,True
+1014,exp1_ate,Experiment 1: effect on activation within 30 days,0.0385813,0.0394646,0.00804593,0.0236949,0.0552343,True,True
+1014,cnic_women,Experiment 1: effect on the CNIC step for women,0.118068,0.117715,0.0137995,0.0906686,0.144762,True,True
+1014,cnic_men,Experiment 1: effect on the CNIC step for men,0.0535347,0.0413039,0.00945871,0.0227652,0.0598427,True,True
+1014,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.361684,0.0881875,0.188839,0.534528,True,True
+1014,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.000851461,0.00187112,-0.00281587,0.00451879,True,True
+1014,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.175025,0.180728,0.0428502,0.096732,0.264724,True,True
+1014,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.175025,0.203457,0.0361258,0.132642,0.274271,True,True
+1015,exp1_ate,Experiment 1: effect on activation within 30 days,0.0385144,0.0391008,0.00803322,0.023356,0.0548457,True,True
+1015,cnic_women,Experiment 1: effect on the CNIC step for women,0.118051,0.0950694,0.0139669,0.0676949,0.122444,True,True
+1015,cnic_men,Experiment 1: effect on the CNIC step for men,0.0532822,0.0675695,0.00956419,0.048824,0.0863149,True,True
+1015,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.11416,0.0894546,-0.0611682,0.289487,False,False
+1015,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.0037045,0.00204938,-0.000312216,0.00772122,True,False
+1015,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.175094,0.15504,0.0435187,0.0697335,0.240346,True,True
+1015,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.175094,0.141084,0.0359936,0.0705289,0.21164,True,True
+1016,exp1_ate,Experiment 1: effect on activation within 30 days,0.0384987,0.044708,0.00809901,0.0288342,0.0605818,True,True
+1016,cnic_women,Experiment 1: effect on the CNIC step for women,0.117694,0.138946,0.0137595,0.111978,0.165914,True,True
+1016,cnic_men,Experiment 1: effect on the CNIC step for men,0.0533251,0.0487521,0.00950184,0.0301288,0.0673753,True,True
+1016,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.454786,0.0899196,0.278546,0.631025,True,True
+1016,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00347557,0.00200455,-0.000453278,0.00740442,True,False
+1016,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.179196,0.281097,0.0418333,0.199094,0.3631,False,True
+1016,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.179196,0.247365,0.0354014,0.177971,0.31676,True,True
+1017,exp1_ate,Experiment 1: effect on activation within 30 days,0.0386653,0.037271,0.00807416,0.021446,0.0530961,True,True
+1017,cnic_women,Experiment 1: effect on the CNIC step for women,0.117787,0.134566,0.0138527,0.107415,0.161717,True,True
+1017,cnic_men,Experiment 1: effect on the CNIC step for men,0.0533981,0.056352,0.00971186,0.0373171,0.0753869,True,True
+1017,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.386888,0.0901582,0.210181,0.563594,True,True
+1017,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.00581431,0.00221612,0.00147079,0.0101578,True,False
+1017,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.176318,0.239178,0.0423855,0.156093,0.322263,True,True
+1017,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.176318,0.249473,0.0357766,0.179343,0.319603,False,True
+1018,exp1_ate,Experiment 1: effect on activation within 30 days,0.0385786,0.0384191,0.00802547,0.0226895,0.0541487,True,True
+1018,cnic_women,Experiment 1: effect on the CNIC step for women,0.117551,0.124317,0.0137754,0.0973176,0.151316,True,True
+1018,cnic_men,Experiment 1: effect on the CNIC step for men,0.053543,0.0559718,0.00954197,0.0372698,0.0746737,True,True
+1018,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.344435,0.0881604,0.171644,0.517226,True,True
+1018,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,-6.40174e-05,0.00196549,-0.00391631,0.00378827,True,True
+1018,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.180836,0.0933439,0.043374,0.00832142,0.178366,False,True
+1018,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.180836,0.125841,0.0355339,0.0561865,0.195495,True,True
+1019,exp1_ate,Experiment 1: effect on activation within 30 days,0.0385178,0.0325969,0.0079788,0.0169588,0.0482351,True,True
+1019,cnic_women,Experiment 1: effect on the CNIC step for women,0.118762,0.117936,0.0139473,0.0906003,0.145273,True,True
+1019,cnic_men,Experiment 1: effect on the CNIC step for men,0.0532999,0.0535618,0.00950152,0.0349392,0.0721845,True,True
+1019,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.285801,0.087928,0.113466,0.458137,True,True
+1019,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.0023401,0.00197932,-0.00153929,0.00621949,True,False
+1019,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.176859,0.0968933,0.0412602,0.0160143,0.177772,True,True
+1019,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.176859,0.149704,0.0346348,0.0818124,0.217596,True,True
+1020,exp1_ate,Experiment 1: effect on activation within 30 days,0.0384856,0.0366846,0.00806495,0.0208776,0.0524916,True,True
+1020,cnic_women,Experiment 1: effect on the CNIC step for women,0.117901,0.105572,0.0139831,0.0781661,0.132979,True,True
+1020,cnic_men,Experiment 1: effect on the CNIC step for men,0.0535156,0.0446893,0.00964342,0.0257886,0.0635901,True,True
+1020,extra_women,Experiment 1: extra log-odds effect on the CNIC step for women,0.3,0.282694,0.0887743,0.1087,0.456689,True,True
+1020,fraud_rise,Experiment 1: rise in the fraud-flag rate,0.002,0.000994444,0.00208851,-0.00309896,0.00508785,True,True
+1020,exp2_raw,Experiment 2: effect on bill payments per user (raw),0.179859,0.160164,0.0440654,0.0737862,0.246542,True,True
+1020,exp2_cuped,Experiment 2: effect on bill payments per user (CUPED),0.179859,0.146449,0.0368777,0.0741606,0.218737,True,True

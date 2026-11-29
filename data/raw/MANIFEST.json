@@ -1,0 +1,53 @@
+{
+ "note": "Raw files used to calibrate the simulation. Each is the file as published by its source; sha256 is checked by python -m walletfunnel verify.",
+ "files": {
+  "sbp/branchless_banking/bb_2025Q2.pdf": {
+   "sha256": "f9f967a5cdbc3f5f5048448ccfbd85a4116e81c36e7a506c23e2533f8ba334f6",
+   "bytes": 699313,
+   "source": "https://www.sbp.org.pk/assets/document/publications/Branchless_Banking_Statistics_for_Apr_-_Jun_2025.pdf",
+   "licence": "Public statistics of the State Bank of Pakistan; cite the source",
+   "retrieved_utc": "2026-10-21T09:55Z",
+   "copied_from": "the verified download of portfolio project 1 (Maira-W/pakistan-financial-inclusion)"
+  },
+  "sbp/branchless_banking/bb_2025Q3.pdf": {
+   "sha256": "8ff74f7a679044c6cb5006bdf129fa7d0c6a77533060aa6b9e4463ccee079659",
+   "bytes": 543352,
+   "source": "https://www.sbp.org.pk/assets/document/publications/Branchless_Banking_Statistics_for_Jul_to_Sep_2025.pdf",
+   "licence": "Public statistics of the State Bank of Pakistan; cite the source",
+   "retrieved_utc": "2026-10-21T09:55Z",
+   "copied_from": "the verified download of portfolio project 1 (Maira-W/pakistan-financial-inclusion)"
+  },
+  "sbp/branchless_banking/bb_2025Q4.pdf": {
+   "sha256": "937bde152adf4e89203633a3e307edbb8c8c57c9ee0eadc08fb53ae1b0f4bca4",
+   "bytes": 507365,
+   "source": "https://www.sbp.org.pk/assets/document/publications/Branchless_Banking_Statistics_for_Oct_to_Dec_2025.pdf",
+   "licence": "Public statistics of the State Bank of Pakistan; cite the source",
+   "retrieved_utc": "2026-10-21T09:55Z",
+   "copied_from": "the verified download of portfolio project 1 (Maira-W/pakistan-financial-inclusion)"
+  },
+  "sbp/branchless_banking/bb_2026Q1.pdf": {
+   "sha256": "88bb62931af1bb8f241353c7052b36e93f2703b7855a35d892d72f12d2bd4543",
+   "bytes": 482134,
+   "source": "https://www.sbp.org.pk/assets/document/publications/Branchless_Banking_Statistics_for_Jan_to_Mar_2026.pdf",
+   "licence": "Public statistics of the State Bank of Pakistan; cite the source",
+   "retrieved_utc": "2026-10-21T09:55Z",
+   "copied_from": "the verified download of portfolio project 1 (Maira-W/pakistan-financial-inclusion)"
+  },
+  "sbp/branchless_banking/bb_2026Q2.pdf": {
+   "sha256": "9f04dafdb3444dd54461850873bebffddb546b24b062d4c1f57de103babe0b57",
+   "bytes": 292964,
+   "source": "https://www.sbp.org.pk/assets/document/publications/Branchless_Banking_Statistics_for_Apr_to_Jun_2026.pdf",
+   "licence": "Public statistics of the State Bank of Pakistan; cite the source",
+   "retrieved_utc": "2026-10-21T09:55Z",
+   "copied_from": "the verified download of portfolio project 1 (Maira-W/pakistan-financial-inclusion)"
+  },
+  "worldbank/findex_panel_pakistan_and_peers.json": {
+   "sha256": "cba671d64cf65b76cc4f185511ee259d1d3338ee750fd5a3d5a8603c4d64d1b6",
+   "bytes": 46408,
+   "source": "https://api.worldbank.org/v2/country/PAK;IND;BGD;LKA/indicator/<id>?source=28 (Global Findex)",
+   "licence": "CC BY 4.0 (World Bank Open Data)",
+   "retrieved_utc": "2026-10-21T10:20Z",
+   "copied_from": "the verified download of portfolio project 1 (Maira-W/pakistan-financial-inclusion)"
+  }
+ }
+}

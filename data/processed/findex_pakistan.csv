@@ -1,0 +1,10 @@
+indicator,label,year,value_pct
+account.t.d,Account,2024,27.296
+account.t.d.1,"Account, women",2024,11.9122
+account.t.d.2,"Account, men",2024,42.2935
+con1,Own a mobile phone,2024,62.9353
+con1.1,"Own a mobile phone, women",2024,30.1302
+con1.2,"Own a mobile phone, men",2024,94.9166
+mobileaccount.t.d,Mobile money account,2024,18.3579
+g20.made,Made a digital payment,2024,20.2302
+con9a,Main mobile phone is a smartphone,2024,32.4121

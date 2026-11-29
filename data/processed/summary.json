@@ -1,0 +1,461 @@
+{
+ "data": {
+  "installs": 80000,
+  "complete_installs": 72109,
+  "usual_installs": 64546,
+  "verified": 46608,
+  "activated": 29869,
+  "active_user_months": 106362,
+  "transactions": 951239,
+  "start": "2025-01-01",
+  "end": "2025-12-31",
+  "spells": 23790
+ },
+ "calibration": {
+  "targets": 9,
+  "met": 9,
+  "Women's share of accounts": {
+   "real": 0.318189,
+   "simulated": 0.32061
+  },
+  "Accounts, women relative to men, among people with a phone": {
+   "real": 0.887274,
+   "simulated": 0.899222
+  },
+  "Share of accounts in Punjab": {
+   "real": 0.609882,
+   "simulated": 0.607728
+  },
+  "Share of accounts in Sindh": {
+   "real": 0.2067,
+   "simulated": 0.205029
+  },
+  "Share of accounts in KP": {
+   "real": 0.131505,
+   "simulated": 0.132531
+  },
+  "Share of accounts in Balochistan": {
+   "real": 0.0296648,
+   "simulated": 0.0307029
+  },
+  "Share of accounts in AJK": {
+   "real": 0.0173477,
+   "simulated": 0.0186234
+  },
+  "Share of accounts in GB": {
+   "real": 0.00490073,
+   "simulated": 0.00538534
+  },
+  "Active share of accounts more than six months old": {
+   "real": 0.438363,
+   "simulated": 0.438355
+  }
+ },
+ "funnel": {
+  "registered_share": 0.817711399621975,
+  "verified_share": 0.579338766151272,
+  "funded_share": 0.42891891054441794,
+  "activated_share": 0.37506584451399,
+  "registered_step": 0.817711399621975,
+  "verified_step": 0.7084880636604775,
+  "funded_step": 0.7403594159490827,
+  "activated_step": 0.874444645114683,
+  "activated_low": 0.3713384373908571,
+  "activated_high": 0.3788081216787141,
+  "biggest_loss_step": "CNIC verified",
+  "biggest_loss_users": 15386,
+  "biggest_loss_share": 0.23837263347070306,
+  "median_hours_to_activation": 173.44416666666666,
+  "same_day_activation": 0.0024371101656408775,
+  "longest_wait_step": "funded",
+  "longest_wait_hours": 70.36833333333334
+ },
+ "gender": {
+  "activation_women": 0.326397333693645,
+  "activation_men": 0.4005856930307253,
+  "ratio": 0.81480027712475,
+  "steps": [
+   {
+    "step": "CNIC verified",
+    "ratio": 0.9002927541035755,
+    "share_of_gap": 0.5128369220958507
+   },
+   {
+    "step": "First cash-in",
+    "ratio": 0.9264343688776938,
+    "share_of_gap": 0.37308350342234803
+   },
+   {
+    "step": "First transaction",
+    "ratio": 0.9867846364924007,
+    "share_of_gap": 0.06495443106290648
+   },
+   {
+    "step": "Registered",
+    "ratio": 0.9899890154926447,
+    "share_of_gap": 0.04912514341889478
+   }
+  ]
+ },
+ "segments": {
+  "best_channel": "Agent-assisted",
+  "best_channel_activation": 0.5692402432453237,
+  "worst_channel": "Paid social",
+  "worst_channel_activation": 0.2649689440993789,
+  "lowest_province": "GB",
+  "lowest_province_activation": 0.30538922155688625,
+  "highest_province": "Punjab",
+  "highest_province_activation": 0.38124872993294046,
+  "small_segments": []
+ },
+ "retention": {
+  "s1": 0.8507776376628835,
+  "s3": 0.6390194657720681,
+  "s6": 0.4181584716282112,
+  "by_first_type": {
+   "P2P transfer": {
+    "s1": 0.8461538461538461,
+    "s3": 0.6356902212358113,
+    "s6": 0.41630340116310294
+   },
+   "Mobile top-up": {
+    "s1": 0.8185053380782918,
+    "s3": 0.5633164545443309,
+    "s6": 0.31680930500134485
+   },
+   "Bill payment": {
+    "s1": 0.89937106918239,
+    "s3": 0.7385439961920242,
+    "s6": 0.5526818052728601
+   },
+   "Merchant payment": {
+    "s1": 0.8613790639514112,
+    "s3": 0.6624635014216481,
+    "s6": 0.43836011700320177
+   }
+  },
+  "best_first_type": "Bill payment",
+  "worst_first_type": "Mobile top-up",
+  "mau_december": 15104,
+  "returning_december": 12014,
+  "transactions_per_active_user": 8.943410240499427
+ },
+ "churn_drivers": {
+  "First: Mobile top-up": {
+   "risk_ratio": 1.2552258391167819,
+   "ci_low": 1.2067559575410787,
+   "ci_high": 1.3056425347150566,
+   "p_value": 1.122784637015721e-29
+  },
+  "First: Bill payment": {
+   "risk_ratio": 0.6910228853986009,
+   "ci_low": 0.6563737870538487,
+   "ci_high": 0.7275010635143371,
+   "p_value": 4.9619964819122405e-45
+  },
+  "First: Merchant payment": {
+   "risk_ratio": 0.9251806943465901,
+   "ci_low": 0.8730826567755657,
+   "ci_high": 0.9803874931530924,
+   "p_value": 0.00854401112970679
+  },
+  "Paid social": {
+   "risk_ratio": 1.2169521012583218,
+   "ci_low": 1.1586131392486105,
+   "ci_high": 1.278228570511027,
+   "p_value": 4.735962882049067e-15
+  },
+  "Referral": {
+   "risk_ratio": 0.9194725728914783,
+   "ci_low": 0.8736621299242073,
+   "ci_high": 0.9676850848199388,
+   "p_value": 0.0012831321479594665
+  },
+  "Agent-assisted": {
+   "risk_ratio": 1.1614268692340326,
+   "ci_low": 1.1127419267309064,
+   "ci_high": 1.2122418866175906,
+   "p_value": 7.414435991276914e-12
+  },
+  "Women": {
+   "risk_ratio": 1.0240734767790813,
+   "ci_low": 0.9869046376856149,
+   "ci_high": 1.062642170070007,
+   "p_value": 0.20726186492817456
+  },
+  "Month 2": {
+   "risk_ratio": 0.8996858911094509,
+   "ci_low": 0.8573578662792194,
+   "ci_high": 0.9441036637060428,
+   "p_value": 1.712981902816219e-05
+  },
+  "Month 3": {
+   "risk_ratio": 0.9092739840577997,
+   "ci_low": 0.8624824831134651,
+   "ci_high": 0.9586040230055034,
+   "p_value": 0.00041811690177639244
+  },
+  "Month 4+": {
+   "risk_ratio": 0.922403508679778,
+   "ci_low": 0.8841661343982627,
+   "ci_high": 0.962294527830806,
+   "p_value": 0.00018457685403914685
+  }
+ },
+ "channel_value": {
+  "best": "Agent-assisted",
+  "best_per_100": 35.155029091740644,
+  "worst": "Paid social",
+  "worst_per_100": 15.90146895120017,
+  "rows": {
+   "Organic": {
+    "activated": 0.33857048019473335,
+    "still_active": 0.6580611762490959,
+    "per_100": 22.28000884401674
+   },
+   "Paid social": {
+    "activated": 0.2649689440993789,
+    "still_active": 0.600125762105773,
+    "per_100": 15.90146895120017
+   },
+   "Referral": {
+    "activated": 0.3808709175738725,
+    "still_active": 0.6748391768122337,
+    "per_100": 25.702661648727222
+   },
+   "Agent-assisted": {
+    "activated": 0.5692402432453237,
+    "still_active": 0.6175780702242092,
+    "per_100": 35.155029091740644
+   }
+  }
+ },
+ "exp1": {
+  "installs": 15050,
+  "treatment": 7563,
+  "control": 7487,
+  "days": 61,
+  "srm_chi2": 0.3837873754152824,
+  "srm_p": 0.5355832345299438,
+  "baseline": 0.3740075134531424,
+  "per_arm": 7525.0,
+  "mde": 0.022220051819236673,
+  "fraud_upper": 0.006651296663932473,
+  "fraud_margin": 0.005,
+  "fraud_passes": false,
+  "fraud_verified_per_arm": 4618.0,
+  "fraud_needed_if_no_rise": 3926,
+  "fraud_needed_if_rise_seen": 41618,
+  "control_rate": 0.38079337518365164,
+  "treatment_rate": 0.4105513685045617,
+  "diff": 0.02975799332091006,
+  "ci_low": 0.014140760924011179,
+  "ci_high": 0.04537522571780894,
+  "p_value": 0.00018947081305381182,
+  "relative": 0.07814735040114118,
+  "relative_low": 0.03634698509050893,
+  "relative_high": 0.12163370560245634,
+  "verified_diff": 0.05838816458996554,
+  "verified_relative": 0.09992050017944498,
+  "fraud_control": 0.008,
+  "fraud_treatment": 0.011314544332441884,
+  "fraud_diff": 0.003314544332441884,
+  "fraud_ci_low": -0.0006614413041478679,
+  "fraud_ci_high": 0.007290529969031636,
+  "fraud_p": 0.1054200486373299,
+  "cnic_lift_women": 0.08598758416695529,
+  "cnic_lift_men": 0.05561034417197919,
+  "cnic_lift_women_holm": 4.663787652202327e-09,
+  "segments_significant": 10,
+  "segments_tested": 10,
+  "interaction_gender_p": 0.1756913059955828,
+  "interaction_gender_holm": 0.5270739179867484,
+  "interaction_channel_holm": 0.5270739179867484,
+  "interaction_province_holm": 0.5270739179867484,
+  "extra_log_odds_women": 0.11933924493264357,
+  "log_odds_men": 0.327551589404673,
+  "extra_activations_per_10k": 297.5799332091006,
+  "extra_activations_per_10k_low": 141.40760924011178,
+  "extra_activations_per_10k_high": 453.75225717808945,
+  "decision": "ship with a fraud watch"
+ },
+ "exp2": {
+  "users": 9251,
+  "treatment": 4640,
+  "control": 4611,
+  "srm_chi2": 0.09090909090909091,
+  "srm_p": 0.763024600552995,
+  "theta": 0.5552356865492711,
+  "correlation": 0.5417814423771065,
+  "variance_reduction": 0.293996975750512,
+  "equivalent_sample_factor": 1.4164245274487932,
+  "control_mean": 1.210800260247235,
+  "treatment_mean": 1.3547413793103449,
+  "raw_diff": 0.1439411190631099,
+  "raw_ci_low": 0.058200018702002185,
+  "raw_ci_high": 0.22968221942421763,
+  "raw_p": 0.0010028261825923597,
+  "raw_relative": 0.11888097796883391,
+  "cuped_diff": 0.16018140164829564,
+  "cuped_ci_low": 0.08813838346256785,
+  "cuped_ci_high": 0.23222441983402342,
+  "cuped_p": 1.3245376158149154e-05,
+  "cuped_relative": 0.1322938282286031,
+  "ci_width_ratio": 0.8402390205200422,
+  "other_diff": 0.11603909130340462,
+  "other_ci_low": -0.14690911169235354,
+  "other_ci_high": 0.3789872942991628,
+  "payers_control": 0.47213185859900236,
+  "payers_treatment": 0.49181034482758623,
+  "decision": "roll out"
+ },
+ "peeking": {
+  "simulations": 2000,
+  "days": 61,
+  "per_arm_per_day": 123,
+  "baseline": 0.3740075134531424,
+  "lift": 0.022220051819236673,
+  "critical": 1.959963984540054,
+  "boundary": 2.8867155377774436,
+  "fresh_false_positive_rate": 0.042,
+  "power_fixed": 0.797,
+  "power_boundary": 0.5795,
+  "median_stop_day": 31.0,
+  "false_positive_rate": {
+   "1": 0.0495,
+   "2": 0.0795,
+   "4": 0.125,
+   "9": 0.179,
+   "61": 0.327
+  }
+ },
+ "recovery": {
+  "quantities": 58,
+  "covered": 54,
+  "share_covered": 0.9310344827586207,
+  "max_abs_distance_se": 2.9779844228179857,
+  "by_group": {
+   "Funnel step models (log-odds)": {
+    "covered": 38,
+    "quantities": 40
+   },
+   "Churn risk ratios": {
+    "covered": 7,
+    "quantities": 7
+   },
+   "Experiment 1: simpler CNIC check": {
+    "covered": 7,
+    "quantities": 9
+   },
+   "Experiment 2: bill-payment reminder": {
+    "covered": 2,
+    "quantities": 2
+   }
+  },
+  "misses": [
+   {
+    "quantity": "Funnel step models (log-odds) - Registered: Balochistan",
+    "planted": 0.0,
+    "estimate": 0.15914667501006954,
+    "distance_se": 2.1398975641778515
+   },
+   {
+    "quantity": "Funnel step models (log-odds) - CNIC verified: Agent-assisted",
+    "planted": 0.9,
+    "estimate": 1.0005583371579583,
+    "distance_se": 2.9779844228179857
+   },
+   {
+    "quantity": "Experiment 1: simpler CNIC check - Effect on the CNIC step for women",
+    "planted": 0.1176495013581994,
+    "estimate": 0.08598758416695529,
+    "distance_se": -2.2977443311377335
+   },
+   {
+    "quantity": "Experiment 1: simpler CNIC check - Extra log-odds effect on the CNIC step for women",
+    "planted": 0.3,
+    "estimate": 0.11933924493264357,
+    "distance_se": -2.0499558857389273
+   }
+  ]
+ },
+ "repeats": {
+  "exp1_ate": {
+   "quantity": "Experiment 1: effect on activation within 30 days",
+   "runs": 20,
+   "planted": 0.03854573806874553,
+   "estimate_mean": 0.03858313127880233,
+   "estimate_sd": 0.005180401341818981,
+   "se_mean": 0.00803599027386703,
+   "coverage": 1.0,
+   "flag": "significant",
+   "flag_share": 1.0
+  },
+  "cnic_women": {
+   "quantity": "Experiment 1: effect on the CNIC step for women",
+   "runs": 20,
+   "planted": 0.1180118807703856,
+   "estimate_mean": 0.11823685128297264,
+   "estimate_sd": 0.013780810214240014,
+   "se_mean": 0.013910996435618486,
+   "coverage": 1.0,
+   "flag": "significant after Holm",
+   "flag_share": 1.0
+  },
+  "cnic_men": {
+   "quantity": "Experiment 1: effect on the CNIC step for men",
+   "runs": 20,
+   "planted": 0.05343096997460095,
+   "estimate_mean": 0.0533592503359943,
+   "estimate_sd": 0.00823821743961716,
+   "se_mean": 0.009553159144465006,
+   "coverage": 1.0,
+   "flag": "significant after Holm",
+   "flag_share": 1.0
+  },
+  "extra_women": {
+   "quantity": "Experiment 1: extra log-odds effect on the CNIC step for women",
+   "runs": 20,
+   "planted": 0.29999999999999993,
+   "estimate_mean": 0.3017154231979476,
+   "estimate_sd": 0.09443875099204184,
+   "se_mean": 0.08862404416851433,
+   "coverage": 0.9,
+   "flag": "gender difference significant after Holm",
+   "flag_share": 0.8
+  },
+  "fraud_rise": {
+   "quantity": "Experiment 1: rise in the fraud-flag rate",
+   "runs": 20,
+   "planted": 0.0020000000000000005,
+   "estimate_mean": 0.0017406427967740807,
+   "estimate_sd": 0.001598779336474568,
+   "se_mean": 0.0020450869997838826,
+   "coverage": 1.0,
+   "flag": "guardrail passed",
+   "flag_share": 0.45
+  },
+  "exp2_raw": {
+   "quantity": "Experiment 2: effect on bill payments per user (raw)",
+   "runs": 20,
+   "planted": 0.17591848372649344,
+   "estimate_mean": 0.17184267324679733,
+   "estimate_sd": 0.046648288309066845,
+   "se_mean": 0.042799357534785865,
+   "coverage": 0.9,
+   "flag": "significant",
+   "flag_share": 1.0
+  },
+  "exp2_cuped": {
+   "quantity": "Experiment 2: effect on bill payments per user (CUPED)",
+   "runs": 20,
+   "planted": 0.17591848372649344,
+   "estimate_mean": 0.1777108448729692,
+   "estimate_sd": 0.039823320297101304,
+   "se_mean": 0.03592547350933818,
+   "coverage": 0.95,
+   "flag": "significant",
+   "flag_share": 1.0
+  }
+ }
+}

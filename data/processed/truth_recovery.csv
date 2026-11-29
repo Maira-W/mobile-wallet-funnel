@@ -1,0 +1,59 @@
+group,quantity,planted,estimate,ci_low,ci_high,covered,distance_se
+Funnel step models (log-odds),Registered: Intercept,1.45,1.44929,1.40364,1.49494,True,-0.0304734
+Funnel step models (log-odds),Registered: Women,-0.05,-0.0711394,-0.120197,-0.0220816,True,-0.844563
+Funnel step models (log-odds),Registered: Paid social,-0.55,-0.563637,-0.617709,-0.509565,True,-0.494304
+Funnel step models (log-odds),Registered: Referral,0.3,0.262338,0.196174,0.328502,True,-1.11566
+Funnel step models (log-odds),Registered: Agent-assisted,1.6,1.59607,1.49495,1.69718,True,-0.0762036
+Funnel step models (log-odds),Registered: Sindh,0,-0.00151672,-0.0610693,0.0580358,True,-0.0499176
+Funnel step models (log-odds),Registered: KP,0,-0.0367687,-0.107564,0.0340265,True,-1.01794
+Funnel step models (log-odds),Registered: Balochistan,0,0.159147,0.0133819,0.304911,False,2.1399
+Funnel step models (log-odds),Registered: AJK,0,0.0219694,-0.156244,0.200182,True,0.241617
+Funnel step models (log-odds),Registered: GB,0,0.0379994,-0.294437,0.370436,True,0.224035
+Funnel step models (log-odds),CNIC verified: Intercept,0.85,0.81692,0.774027,0.859814,True,-1.51153
+Funnel step models (log-odds),CNIC verified: Women,-0.375584,-0.372092,-0.417354,-0.326829,True,0.151207
+Funnel step models (log-odds),CNIC verified: Paid social,-0.15,-0.144172,-0.200636,-0.0877083,True,0.202286
+Funnel step models (log-odds),CNIC verified: Referral,0.1,0.12185,0.0632209,0.18048,True,0.730448
+Funnel step models (log-odds),CNIC verified: Agent-assisted,0.9,1.00056,0.934376,1.06674,False,2.97798
+Funnel step models (log-odds),CNIC verified: Sindh,0,-0.00538858,-0.0609477,0.0501706,True,-0.190093
+Funnel step models (log-odds),CNIC verified: KP,0,0.0403827,-0.0267163,0.107482,True,1.17958
+Funnel step models (log-odds),CNIC verified: Balochistan,0,0.0867942,-0.0433211,0.216909,True,1.30741
+Funnel step models (log-odds),CNIC verified: AJK,0,0.149331,-0.0196555,0.318318,True,1.73199
+Funnel step models (log-odds),CNIC verified: GB,0,0.0949012,-0.216991,0.406793,True,0.59637
+Funnel step models (log-odds),First cash-in: Intercept,1.05,1.05955,1.00557,1.11353,True,0.346826
+Funnel step models (log-odds),First cash-in: Women,-0.3,-0.299366,-0.356087,-0.242646,True,0.0218991
+Funnel step models (log-odds),First cash-in: Paid social,-0.2,-0.199686,-0.271942,-0.12743,True,0.00851891
+Funnel step models (log-odds),First cash-in: Referral,0.15,0.132506,0.0584003,0.206611,True,-0.462697
+Funnel step models (log-odds),First cash-in: Agent-assisted,0.7,0.728607,0.653933,0.803281,True,0.750846
+Funnel step models (log-odds),First cash-in: Sindh,-0.05,-0.0893776,-0.158092,-0.0206634,True,-1.12318
+Funnel step models (log-odds),First cash-in: KP,-0.15,-0.135474,-0.216435,-0.0545127,True,0.351655
+Funnel step models (log-odds),First cash-in: Balochistan,-0.55,-0.455489,-0.601093,-0.309884,True,1.27221
+Funnel step models (log-odds),First cash-in: AJK,-0.2,-0.160404,-0.354852,0.0340443,True,0.399116
+Funnel step models (log-odds),First cash-in: GB,-0.6,-0.754536,-1.08729,-0.421778,True,-0.910224
+Funnel step models (log-odds),First transaction: Intercept,2.2,2.21255,2.1215,2.3036,True,0.270208
+Funnel step models (log-odds),First transaction: Women,-0.1,-0.0998091,-0.190912,-0.00870621,True,0.004108
+Funnel step models (log-odds),First transaction: Paid social,-0.1,-0.0637361,-0.194361,0.0668884,True,0.544124
+Funnel step models (log-odds),First transaction: Referral,0.1,0.0382492,-0.0895051,0.166004,True,-0.947359
+Funnel step models (log-odds),First transaction: Agent-assisted,-0.3,-0.320575,-0.426449,-0.214702,True,-0.380901
+Funnel step models (log-odds),First transaction: Sindh,0,-0.054225,-0.162181,0.0537315,True,-0.984462
+Funnel step models (log-odds),First transaction: KP,0,-0.0405063,-0.169934,0.0889214,True,-0.6134
+Funnel step models (log-odds),First transaction: Balochistan,0,-0.070116,-0.325936,0.185704,True,-0.537194
+Funnel step models (log-odds),First transaction: AJK,0,-0.247302,-0.54038,0.0457764,True,-1.65383
+Funnel step models (log-odds),First transaction: GB,0,0.576325,-0.254858,1.40751,True,1.359
+Churn risk ratios,First: Mobile top-up,1.25,1.25523,1.20676,1.30564,True,0.207642
+Churn risk ratios,First: Bill payment,0.7,0.691023,0.656374,0.727501,True,-0.491773
+Churn risk ratios,First: Merchant payment,0.9,0.925181,0.873083,0.980387,True,0.933142
+Churn risk ratios,Paid social,1.2,1.21695,1.15861,1.27823,True,0.55967
+Churn risk ratios,Referral,0.9,0.919473,0.873662,0.967685,True,0.820912
+Churn risk ratios,Agent-assisted,1.15,1.16143,1.11274,1.21224,True,0.452544
+Churn risk ratios,Women,1.05,1.02407,0.986905,1.06264,True,-1.32547
+Experiment 1: simpler CNIC check,Effect on activation within 30 days,0.0384651,0.029758,0.0141408,0.0453752,True,-1.09274
+Experiment 1: simpler CNIC check,Effect on the CNIC step for women,0.11765,0.0859876,0.0589801,0.112995,False,-2.29774
+Experiment 1: simpler CNIC check,Effect on the CNIC step for men,0.0533972,0.0556103,0.0371862,0.0740345,True,0.235431
+Experiment 1: simpler CNIC check,Log-odds effect on the CNIC step for men,0.3,0.327552,0.223106,0.431997,True,0.517017
+Experiment 1: simpler CNIC check,Extra log-odds effect on the CNIC step for women,0.3,0.119339,-0.0533906,0.292069,False,-2.04996
+Experiment 1: simpler CNIC check,"Women's log-odds at the CNIC step, against men's",-0.375584,-0.305678,-0.422823,-0.188533,True,1.1696
+Experiment 1: simpler CNIC check,"Fraud-flag rate, control",0.008,0.008,0.00575798,0.0111053,True,0
+Experiment 1: simpler CNIC check,"Fraud-flag rate, treatment",0.01,0.0113145,0.0087034,0.0146975,True,0.921129
+Experiment 1: simpler CNIC check,Rise in the fraud-flag rate,0.002,0.00331454,-0.000661441,0.00729053,True,0.648005
+Experiment 2: bill-payment reminder,Effect on bill payments per user,0.177993,0.143941,0.0582,0.229682,True,-0.778504
+Experiment 2: bill-payment reminder,"Effect on bill payments per user, CUPED",0.177993,0.160181,0.0881384,0.232224,True,-0.484643

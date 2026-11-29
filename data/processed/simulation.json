@@ -1,0 +1,144 @@
+{
+ "exp2_users": 9251,
+ "exp2_true_ate_bills": 0.1779932257206274,
+ "exp2_true_control_bills": 1.192867699736261,
+ "exp2_true_relative": 0.14921455728911184,
+ "exp1_installs": 15050,
+ "exp1_true_rate_control": 0.37469493312589625,
+ "exp1_true_ate": 0.0384651108258419,
+ "exp1_effect_logit_men": 0.3,
+ "exp1_effect_logit_women": 0.6,
+ "exp1_true_fraud_control": 0.008,
+ "exp1_true_fraud_treated": 0.01,
+ "exp1_true_ate_women": 0.05731286643716852,
+ "exp1_true_cnic_lift_women": 0.1176495013581994,
+ "exp1_true_ate_men": 0.028640196675673957,
+ "exp1_true_cnic_lift_men": 0.0533972275546582,
+ "calibrated": {
+  "step2_female": -0.37558375337991823,
+  "female_share_installs": 0.34468065992489283,
+  "province_mix": {
+   "Punjab (Including ISB)": 0.6098818356703124,
+   "Sindh": 0.20669984584134857,
+   "Khyber Pakhtunkhwa": 0.13150512484539129,
+   "Balochistan": 0.0296647995100787,
+   "Azad Kashmir": 0.017347662624877847,
+   "Gilgit-Baltistan": 0.004900731507991174
+  },
+  "base_churn": 0.12319666827097535
+ },
+ "targets": {
+  "female_share_accounts": 0.31818918793405965,
+  "female_to_male_among_phone_owners": 0.8872736900691467,
+  "active_share": 0.4687247637360652,
+  "accounts": 159367637.0,
+  "new_accounts_6m": 8615225.0,
+  "new_share_6m": 0.054058811200168574,
+  "active_share_mature": 0.4383633543455345,
+  "growth_since": "Oct-Dec 2025",
+  "province_mix": {
+   "Punjab (Including ISB)": 0.6098818356703124,
+   "Sindh": 0.20669984584134857,
+   "Khyber Pakhtunkhwa": 0.13150512484539129,
+   "Balochistan": 0.0296647995100787,
+   "Azad Kashmir": 0.017347662624877847,
+   "Gilgit-Baltistan": 0.004900731507991174
+  },
+  "quarter": "2026Q2",
+  "quarter_label": "Apr-Jun 2026",
+  "findex_year": 2024
+ },
+ "n_installs": 80000,
+ "seed": 20251231,
+ "within_install_window": [
+  1.0,
+  0.999981,
+  0.995186,
+  0.982914
+ ],
+ "planted": {
+  "STEP1": {
+   "intercept": 1.45,
+   "female": -0.05,
+   "channel": {
+    "Organic": 0.0,
+    "Paid social": -0.55,
+    "Referral": 0.3,
+    "Agent-assisted": 1.6
+   }
+  },
+  "STEP2": {
+   "intercept": 0.85,
+   "channel": {
+    "Organic": 0.0,
+    "Paid social": -0.15,
+    "Referral": 0.1,
+    "Agent-assisted": 0.9
+   }
+  },
+  "STEP3": {
+   "intercept": 1.05,
+   "female": -0.3,
+   "channel": {
+    "Organic": 0.0,
+    "Paid social": -0.2,
+    "Referral": 0.15,
+    "Agent-assisted": 0.7
+   },
+   "province": {
+    "Punjab (Including ISB)": 0.0,
+    "Sindh": -0.05,
+    "Khyber Pakhtunkhwa": -0.15,
+    "Balochistan": -0.55,
+    "Azad Kashmir": -0.2,
+    "Gilgit-Baltistan": -0.6
+   }
+  },
+  "STEP4": {
+   "intercept": 2.2,
+   "female": -0.1,
+   "channel": {
+    "Organic": 0.0,
+    "Paid social": -0.1,
+    "Referral": 0.1,
+    "Agent-assisted": -0.3
+   }
+  },
+  "CHURN_FACTOR": {
+   "first_type": {
+    "P2P transfer": 1.0,
+    "Mobile top-up": 1.25,
+    "Bill payment": 0.7,
+    "Merchant payment": 0.9
+   },
+   "channel": {
+    "Organic": 1.0,
+    "Paid social": 1.2,
+    "Referral": 0.9,
+    "Agent-assisted": 1.15
+   },
+   "female": 1.05
+  },
+  "EXP1": {
+   "name": "Simpler CNIC check",
+   "start": "2025-09-01",
+   "end": "2025-10-31",
+   "share_treated": 0.5,
+   "effect_logit": 0.3,
+   "extra_female_logit": 0.3,
+   "fraud_control": 0.008,
+   "fraud_treated": 0.01,
+   "primary": "activated within 30 days of install",
+   "alpha": 0.05,
+   "power": 0.8,
+   "fraud_margin": 0.005
+  },
+  "EXP2": {
+   "name": "Bill-payment reminder",
+   "pre_month": 9,
+   "month": 10,
+   "effect_relative": 0.15,
+   "alpha": 0.05
+  }
+ }
+}

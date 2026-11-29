@@ -1,0 +1,4 @@
+dimension,terms,chi2,p_value,p_holm
+Gender,1,1.8337,0.175691,0.527074
+Channel,3,4.14547,0.246178,0.527074
+Province,3,2.59059,0.459141,0.527074

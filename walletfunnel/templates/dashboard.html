@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile-wallet funnel</title>
+<script src="__PLOTLY__" charset="utf-8"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7;
+    --border:rgba(11,11,11,0.10); --wash:#eef4fc; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --link:#1c5cab;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835;
+      --border:rgba(255,255,255,0.10); --wash:#1d2a3c; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --link:#86b6ef;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835;
+    --border:rgba(255,255,255,0.10); --wash:#1d2a3c; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --link:#86b6ef;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--page); line-height:1.5; }
+  header { background:var(--surface); border-bottom:1px solid var(--border); padding:18px 16px 0; }
+  .wrap { max-width:1200px; margin:auto; }
+  header h1 { margin:0; font-size:1.5rem; font-weight:650; }
+  header p { margin:4px 0 12px; color:var(--ink2); font-size:.95rem; max-width:62rem; }
+  .top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  nav { display:flex; gap:2px; flex-wrap:wrap; }
+  nav button { border:0; background:transparent; color:var(--ink2); padding:9px 12px; font:inherit; font-size:.93rem; cursor:pointer;
+               border-bottom:2px solid transparent; }
+  nav button[aria-selected="true"] { color:var(--ink); font-weight:600; border-bottom-color:var(--s1); }
+  nav button:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--s1); outline-offset:2px; }
+  main { padding:18px 16px 40px; max-width:1200px; margin:auto; }
+  section[hidden] { display:none; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .label { display:block; color:var(--ink2); font-size:.85rem; }
+  .kpi b { display:block; font-size:1.6rem; font-weight:600; margin:2px 0; }
+  .kpi .note { color:var(--muted); font-size:.8rem; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:16px; min-width:0; }
+  .card h2 { margin:0 0 4px; font-size:1.05rem; font-weight:600; }
+  .card p.sub { margin:0 0 8px; color:var(--ink2); font-size:.88rem; }
+  .card p { margin:6px 0; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:16px; }
+  .chart { width:100%; }
+  .tw { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.86rem; font-variant-numeric:tabular-nums; }
+  th, td { padding:5px 8px; border-bottom:1px solid var(--grid); text-align:right; vertical-align:top; }
+  th.l, td.l { text-align:left; }
+  th { color:var(--ink2); font-weight:600; }
+  details { margin:8px 0 0; } summary { cursor:pointer; color:var(--ink2); font-size:.88rem; }
+  .callout { border-left:3px solid var(--s1); background:var(--surface); padding:10px 14px; border-radius:0 8px 8px 0; margin-bottom:16px;
+             border-top:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:6px 0 4px; }
+  button.act { font:inherit; font-size:.88rem; padding:5px 12px; border:1px solid var(--border); border-radius:99px; background:var(--surface);
+               color:var(--ink2); cursor:pointer; }
+  button.act.on { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+  #theme { font:inherit; font-size:.82rem; padding:5px 10px; border:1px solid var(--border); border-radius:99px; background:var(--page);
+           color:var(--ink2); cursor:pointer; white-space:nowrap; }
+  ol.recs li, ul.tight li { margin:5px 0; } ol.recs, ul.tight { padding-left:20px; margin:6px 0; }
+  .note { color:var(--muted); font-size:.83rem; }
+  .calc { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:10px 16px; margin:8px 0; }
+  .calc label { font-size:.84rem; color:var(--ink2); display:block; }
+  .calc input, .calc select { width:100%; font:inherit; padding:5px 8px; margin-top:2px; border:1px solid var(--border); border-radius:6px;
+                              background:var(--page); color:var(--ink); }
+  .answer { font-size:1.05rem; margin:8px 0; }
+  .answer b { font-size:1.35rem; }
+  a { color:var(--link); }
+  footer { color:var(--muted); font-size:.82rem; padding:0 16px 30px; max-width:1200px; margin:auto; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Mobile-wallet funnel</h1>
+        <p>Where sign-ups to a Pakistani mobile wallet drop out, who keeps using it, and what two product experiments found. The users are simulated; the anchors are real State Bank of Pakistan and World Bank figures, and every effect was planted so the analysis could be checked.</p>
+      </div>
+      <button id="theme" type="button" aria-label="Change the colour theme">Theme: auto</button>
+    </div>
+    <nav role="tablist" id="tabs"></nav>
+  </div>
+</header>
+<main>
+  <section id="answer" role="tabpanel"></section>
+  <section id="funnel" role="tabpanel" hidden></section>
+  <section id="stays" role="tabpanel" hidden></section>
+  <section id="exp1" role="tabpanel" hidden></section>
+  <section id="exp2" role="tabpanel" hidden></section>
+  <section id="power" role="tabpanel" hidden></section>
+  <section id="checks" role="tabpanel" hidden></section>
+  <section id="method" role="tabpanel" hidden></section>
+</main>
+<footer>Real data: State Bank of Pakistan, branchless-banking statistics (public; cite the source) and World Bank Global Findex 2024 (CC BY 4.0). The users, their transactions and both experiments are simulated: a learning project, not a description of any real wallet. Code, memo and method: <a id="repo-link" href="#">GitHub</a>. MIT licence.</footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  "use strict";
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const S = D.stats, T = D.text;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const num = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pc = (x, d = 1) => x == null ? "–" : (x * 100).toFixed(d) + "%";
+  const signed = (x, d = 2) => x == null ? "–" : (x < 0 ? "−" : "+") + Math.abs(x).toFixed(d);
+  const pts = (x, d = 1) => x == null ? "–" : signed(x * 100, d);
+  const pv = p => p == null ? "–" : p < 0.001 ? "< 0.001" : p < 0.01 ? p.toFixed(3) : p.toFixed(2);
+  const dur = h => h < 48 ? h.toFixed(1) + " hours" : (h / 24).toFixed(1) + " days";
+  $("repo-link").href = D.links.repo;
+
+  // ---------------------------------------------------------------- theme: auto follows the system; the button cycles auto, light, dark
+  const root = document.documentElement, media = window.matchMedia("(prefers-color-scheme: dark)");
+  let pref = "auto";
+  try { pref = localStorage.getItem("walletfunnel-theme") || "auto"; } catch (e) { pref = "auto"; }
+  const isDark = () => pref === "dark" || (pref === "auto" && media.matches);
+  function applyTheme() {
+    if (pref === "auto") delete root.dataset.theme; else root.dataset.theme = pref;
+    $("theme").textContent = "Theme: " + pref;
+  }
+  const css = name => getComputedStyle(root).getPropertyValue(name).trim();
+  let C = null;
+  function readColours() {
+    C = { ink: css("--ink"), ink2: css("--ink2"), muted: css("--muted"), grid: css("--grid"), axis: css("--axis"), surface: css("--surface"),
+          wash: css("--wash"), s: [css("--s1"), css("--s2"), css("--s3"), css("--s4")] };
+  }
+
+  // ---------------------------------------------------------------- chart helpers (thin marks, hairline grid, hover on every mark)
+  const cfg = { displayModeBar: false, responsive: true };
+  const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+  function merge(a, b) {
+    const out = Object.assign({}, a);
+    Object.keys(b).forEach(k => { out[k] = isObj(b[k]) && isObj(a[k]) ? merge(a[k], b[k]) : b[k]; });
+    return out;
+  }
+  function layout(extra) {
+    // a new object for each axis: Plotly writes the type it infers back into the axis it is given, so a shared object would
+    // turn a numeric axis into a category axis
+    const axis = () => ({ gridcolor: C.grid, linecolor: C.axis, zeroline: false, tickfont: { color: C.ink2 }, automargin: true, title: { font: { color: C.ink2, size: 12 } } });
+    return merge({ margin: { t: 10, r: 16, b: 40, l: 10 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+                   font: { family: 'system-ui, -apple-system, "Segoe UI", sans-serif', color: C.ink2, size: 12 },
+                   hoverlabel: { bgcolor: C.surface, bordercolor: C.grid, font: { color: C.ink } }, showlegend: false,
+                   legend: { orientation: "h", x: 0, y: 1.02, yanchor: "bottom", font: { color: C.ink2 } }, xaxis: axis(), yaxis: axis() }, extra || {});
+  }
+  const plot = (id, traces, lay) => Plotly.react($(id), traces, layout(lay), cfg);
+  const vline = (x, color, dash) => ({ type: "line", x0: x, x1: x, yref: "paper", y0: 0, y1: 1, line: { color, width: 1, dash: dash || "solid" } });
+  function dots(y, est, lo, hi, color, hover, extra) {
+    return Object.assign({ type: "scatter", mode: "markers", y, x: est, hovertext: hover, hoverinfo: "text",
+      error_x: { type: "data", symmetric: false, array: est.map((v, i) => hi[i] - v), arrayminus: est.map((v, i) => v - lo[i]), thickness: 1.6, width: 0, color },
+      marker: { size: 10, color, line: { color: C.surface, width: 2 } } }, extra || {});
+  }
+  function table(headers, rows, align) {
+    return '<div class="tw"><table><thead><tr>' + headers.map((h, i) => `<th class="${align[i]}">${esc(h)}</th>`).join("") + "</tr></thead><tbody>" +
+      rows.map(r => "<tr>" + r.map((c, i) => `<td class="${align[i]}">${c}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>";
+  }
+  const details = (label, html) => `<details><summary>${esc(label)}</summary>${html}</details>`;
+  const card = (title, sub, inner) => `<div class="card"><h2>${esc(title)}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}${inner}</div>`;
+  const chart = (id, h, label) => `<div class="chart" id="${id}" style="height:${h}px" role="img" aria-label="${esc(label)}"></div>`;
+  const kpi = (label, value, note) => `<div class="kpi"><span class="label">${esc(label)}</span><b>${value}</b><span class="note">${note}</span></div>`;
+  const qnorm = p => {                                       // inverse normal CDF (Acklam), accurate to about 1e-9
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+    const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+    const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+    const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    const tail = q => (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    if (p < 0.02425) return tail(Math.sqrt(-2 * Math.log(p)));
+    if (p > 1 - 0.02425) return -tail(Math.sqrt(-2 * Math.log(1 - p)));
+    const q = p - 0.5, r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  };
+  // the same formulas as walletfunnel/stats.py
+  const sampleSize = (p0, p1, alpha, power) => Math.ceil((qnorm(1 - alpha / 2) + qnorm(power)) ** 2 * (p0 * (1 - p0) + p1 * (1 - p1)) / (p1 - p0) ** 2);
+  const mde = (p0, n, alpha, power) => {                     // the inverse of sampleSize: the positive root of a quadratic in the lift
+    const z2 = (qnorm(1 - alpha / 2) + qnorm(power)) ** 2, a = n + z2, b = -z2 * (1 - 2 * p0), c = -2 * z2 * p0 * (1 - p0);
+    return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+  };
+
+  // ---------------------------------------------------------------- tabs
+  const tabs = [["answer", "The answer"], ["funnel", "Funnel"], ["stays", "Who stays"], ["exp1", "Experiment 1"], ["exp2", "Experiment 2"],
+                ["power", "Peeking and power"], ["checks", "Checks"], ["method", "Method and data"]];
+  const rendered = {}, renderers = {};
+  let current = "answer";
+  tabs.forEach(([id, label]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.setAttribute("role", "tab"); b.id = "t-" + id; b.setAttribute("aria-controls", id);
+    b.addEventListener("click", () => show(id));
+    $("tabs").appendChild(b);
+  });
+  function show(id, quiet) {
+    current = id;
+    tabs.forEach(([t]) => { $(t).hidden = t !== id; $("t-" + t).setAttribute("aria-selected", String(t === id)); });
+    if (!rendered[id]) { renderers[id](); rendered[id] = true; }
+    if (!quiet) { try { history.replaceState(null, "", "#" + id); } catch (e) { /* a sandboxed page may refuse */ } }
+    window.dispatchEvent(new Event("resize"));
+  }
+  function redraw() {                                            // after a theme change: every chart takes the new colours
+    readColours();
+    document.querySelectorAll(".chart").forEach(el => { try { Plotly.purge(el); } catch (e) { /* not drawn yet */ } });
+    Object.keys(rendered).forEach(k => { rendered[k] = false; });
+    show(current, true);
+  }
+  $("theme").addEventListener("click", () => {
+    pref = { auto: "light", light: "dark", dark: "auto" }[pref];
+    try { localStorage.setItem("walletfunnel-theme", pref); } catch (e) { /* storage may be blocked */ }
+    applyTheme(); redraw();
+  });
+  media.addEventListener("change", () => { if (pref === "auto") redraw(); });
+
+  // ================================================================= The answer
+  renderers.answer = () => {
+    const f = S.funnel, e1 = S.exp1, e2 = S.exp2, r = S.retention, c = S.calibration;
+    const found = [["The funnel", T.funnel], ["Women and men", T.gender], ["Channels", T.channels], ["Who stays", T.retention],
+                   ["Experiment 1", T.exp1], ["Experiment 2", T.exp2], ["Is it right?", T.checks]];
+    $("answer").innerHTML =
+      `<div class="callout"><strong>Simulated users, real anchors.</strong> No wallet provider publishes data on its users, so this app's ${num(S.data.installs)} installs in 2025 come from a model with planted behaviour. Four of its settings are tuned to real figures (women's share of accounts and the province mix from the State Bank, the activity of older accounts, and the Findex gap between women and men): ${c.met} of ${c.targets} targets met. The findings describe the simulated app; the method is what carries over. <a href="${D.links.simulation}">How the simulation works</a>.</div>` +
+      '<div class="kpis">' +
+        kpi("Installs in 2025", num(S.data.installs), "simulated") +
+        kpi("First transaction within 30 days", pc(f.activated_share), "of installs up to 1 December") +
+        kpi("Still using it 3 months on", pc(r.s3, 0), "of users, after their first transaction") +
+        kpi("Simpler CNIC check", pts(e1.diff) + " pts", "first transactions within 30 days") +
+        kpi("Bill-payment reminder", signed(e2.cuped_relative * 100, 0) + "%", "bill payments per user (CUPED)") +
+      "</div>" +
+      '<div class="grid2">' +
+        card("What to do", `From the <a href="${D.links.memo}">recommendation memo</a>.`, '<ol class="recs">' + T.recommendations.map(x => `<li>${md(x)}</li>`).join("") + "</ol>") +
+        card("What the analysis found", "", '<ul class="tight">' + found.map(([h, t]) => `<li><strong>${esc(h)}.</strong> ${esc(t)}</li>`).join("") + "</ul>") +
+      "</div>";
+  };
+
+  // ================================================================= Funnel
+  renderers.funnel = () => {
+    const f = D.funnel;
+    $("funnel").innerHTML =
+      card("Share of installs reaching each step within 30 days", `${esc(T.funnel)} Experiment 1's treatment arm is left out, so this is the app as it normally ran.`,
+        chart("c-funnel", 250, "Bar chart of the share of installs reaching each step") +
+        details("Table", table(["Step", "People", "Share of installs", "Share of the step before", "Lost at this step"],
+          f.map(r => [esc(r.step), num(r.users), pc(r.share), r.key === "installed" ? "" : pc(r.step_conversion), r.key === "installed" ? "" : num(r.lost)]), "lrrrr"))) +
+      `<div class="card"><h2>First transaction within 30 days, by segment</h2><p class="sub">Dots are the share of installs; lines are 95% intervals; the grey line is all installs. ${esc(T.channels)}</p>` +
+        '<div class="row" id="seg-dim">' + ["Channel", "Gender", "Province"].map((d, i) => `<button class="act${i ? "" : " on"}" type="button" data-dim="${d}">${d}</button>`).join("") + "</div>" +
+        chart("c-seg", 270, "Dot plot of activation by segment") + '<div id="seg-table"></div></div>' +
+      '<div class="grid2">' +
+        card("Women's conversion at each step, relative to men's", "1 means no gap; lines are 95% intervals.", chart("c-gap-ratio", 230, "Ratio of women's to men's conversion at each step")) +
+        card("Each step's share of the gender gap", esc(T.gender), chart("c-gap-share", 230, "Share of the gender gap at each step")) +
+      "</div>" +
+      card("Installs a day", "Rising through the year, lower at weekends, higher in the week before each Eid (shaded).", chart("c-daily", 230, "Line chart of installs a day")) +
+      '<div class="grid2">' +
+        card("First transaction within 30 days, by month of install", "September and October: experiment 1's control arm only. December's installs had not had 30 days by the data cut.", chart("c-monthly", 230, "Line chart of activation by month of install")) +
+        card("When the first transaction comes", "Share of first transactions made by each day after install (people who made one within 30 days).", chart("c-days", 230, "Cumulative share of first transactions by day")) +
+      "</div>" +
+      card("How long each step takes", "For people who reached the step within 30 days of install.",
+        table(["Step", "People", "Median from install", "90% within (from install)", "Median from the step before", "90% within (from the step before)"],
+          D.timeTo.map(r => [esc(r.step), num(r.users), dur(r.median_hours_from_install), dur(r.p90_hours_from_install), dur(r.median_hours_from_step_before), dur(r.p90_hours_from_step_before)]), "lrrrrr"));
+
+    plot("c-funnel", [{ type: "bar", orientation: "h", y: f.map(r => r.step), x: f.map(r => r.share), marker: { color: C.s[0], cornerradius: 4 },
+      text: f.map(r => `${pc(r.share)} (${num(r.users)})`), textposition: "outside", cliponaxis: false, textfont: { color: C.ink },
+      hovertext: f.map(r => `<b>${r.step}</b><br>${num(r.users)} people, ${pc(r.share)} of installs` + (r.key === "installed" ? "" : `<br>${pc(r.step_conversion, 0)} of the step before; ${num(r.lost)} lost here`)),
+      hoverinfo: "text" }], { yaxis: { autorange: "reversed" }, xaxis: { range: [0, 1.26], tickvals: [0, 0.2, 0.4, 0.6, 0.8, 1], tickformat: ".0%" }, bargap: 0.5 });
+
+    const drawSeg = dim => {
+      const part = D.segments.filter(r => r.dimension === dim).sort((a, b) => a.position - b.position), all = S.funnel.activated_share;
+      plot("c-seg", [dots(part.map(r => r.segment), part.map(r => r.activated), part.map(r => r.activated_low), part.map(r => r.activated_high), C.s[0],
+        part.map(r => `<b>${r.segment}</b><br>${pc(r.activated)} (95% CI ${pc(r.activated_low)} to ${pc(r.activated_high)})<br>${num(r.installs)} installs`))],
+        { yaxis: { autorange: "reversed" }, xaxis: { tickformat: ".0%", range: [0.15, 0.7] }, shapes: [vline(all, C.muted)], margin: { t: 26 },
+          annotations: [{ x: all, yref: "paper", y: 1, yanchor: "bottom", text: "all installs " + pc(all), showarrow: false, font: { color: C.ink2, size: 11 } }] });
+      $("seg-table").innerHTML = details("Table: every step", table(["Segment", "Installs", ...D.steps.slice(1)],
+        part.map(r => [esc(r.segment) + (r.small ? " (small)" : ""), num(r.installs), pc(r.registered), pc(r.verified), pc(r.funded), pc(r.activated)]), "lrrrrr"));
+      document.querySelectorAll("#seg-dim button").forEach(b => b.classList.toggle("on", b.dataset.dim === dim));
+    };
+    document.querySelectorAll("#seg-dim button").forEach(b => b.addEventListener("click", () => drawSeg(b.dataset.dim)));
+    drawSeg("Channel");
+
+    const gap = D.gap.filter(r => r.key !== "all");
+    plot("c-gap-ratio", [dots(gap.map(r => r.step), gap.map(r => r.ratio), gap.map(r => r.ratio_low), gap.map(r => r.ratio_high), C.s[0],
+      gap.map(r => `<b>${r.step}</b><br>women ${pc(r.women_rate)}, men ${pc(r.men_rate)} of those at the step before<br>ratio ${r.ratio.toFixed(3)}`))],
+      { yaxis: { autorange: "reversed" }, xaxis: { range: [0.85, 1.03] }, shapes: [vline(1, C.muted)] });
+    plot("c-gap-share", [{ type: "bar", orientation: "h", y: gap.map(r => r.step), x: gap.map(r => r.share_of_gap), marker: { color: C.s[0], cornerradius: 4 },
+      text: gap.map(r => pc(r.share_of_gap, 0)), textposition: "outside", cliponaxis: false, textfont: { color: C.ink },
+      hovertext: gap.map(r => `<b>${r.step}</b><br>${pc(r.share_of_gap, 0)} of the gap`), hoverinfo: "text" }],
+      { yaxis: { autorange: "reversed" }, xaxis: { tickformat: ".0%", range: [Math.min(0, ...gap.map(r => r.share_of_gap)) - 0.02, 0.7] }, bargap: 0.5 });
+
+    const eid = D.eid.map(d => new Date(d + "T00:00:00Z"));
+    plot("c-daily", [{ type: "scatter", mode: "lines", x: D.daily.map(r => r.date), y: D.daily.map(r => r.installs), line: { color: C.s[0], width: 1.5 },
+      hovertemplate: "%{x|%a %d %b}: %{y} installs<extra></extra>" }],
+      { hovermode: "x unified", xaxis: { tickformat: "%b" }, yaxis: { rangemode: "tozero" },
+        shapes: eid.map(d => ({ type: "rect", xref: "x", yref: "paper", x0: new Date(d - 7 * 864e5).toISOString().slice(0, 10), x1: d.toISOString().slice(0, 10), y0: 0, y1: 1, fillcolor: C.wash, line: { width: 0 }, layer: "below" })) });
+
+    const m = D.monthly, mid = m.map(r => `2025-${String(r.month).padStart(2, "0")}-15`);
+    plot("c-monthly", [
+      { type: "scatter", mode: "lines", x: mid, y: m.map(r => r.activated_high), line: { width: 0 }, hoverinfo: "skip" },
+      { type: "scatter", mode: "lines", x: mid, y: m.map(r => r.activated_low), line: { width: 0 }, fill: "tonexty", fillcolor: C.wash, hoverinfo: "skip" },
+      { type: "scatter", mode: "lines+markers", x: mid, y: m.map(r => r.activated), line: { color: C.s[0], width: 2 }, marker: { size: 8, color: C.s[0], line: { color: C.surface, width: 2 } },
+        customdata: m.map(r => [pc(r.activated_low), pc(r.activated_high), num(r.installs)]),
+        hovertemplate: "%{x|%B}: %{y:.1%} (95% CI %{customdata[0]} to %{customdata[1]}), %{customdata[2]} installs<extra></extra>" }],
+      { hovermode: "x unified", xaxis: { tickformat: "%b" }, yaxis: { tickformat: ".0%", range: [0.3, 0.45] } });
+    plot("c-days", [{ type: "scatter", mode: "lines", x: D.days.map(r => r.day), y: D.days.map(r => r.cumulative_share), line: { color: C.s[0], width: 2, shape: "hv" },
+      hovertemplate: "by day %{x}: %{y:.0%} of first transactions<extra></extra>" }],
+      { hovermode: "x unified", xaxis: { title: { text: "days after install" } }, yaxis: { tickformat: ".0%", range: [0, 1.02] } });
+  };
+
+  // ================================================================= Who stays
+  const SURV_GROUPS = { "First transaction": D.firstTypes, "Channel": D.channels, "Gender": ["Women", "Men"] };
+  renderers.stays = () => {
+    $("stays").innerHTML =
+      `<div class="callout">${esc(T.retention)} ${esc(T.churn)}</div>` +
+      card("Monthly active users", "Users with at least one transaction in the month, split into those in their first month and those returning.",
+        chart("c-mau", 260, "Stacked columns of monthly active users") +
+        details("Table", table(["Month", "Active users", "Returning", "In their first month", "Transactions", "Per active user"],
+          D.mau.map(r => [r.label, num(r.active_users), num(r.returning_users), num(r.new_users), num(r.transactions), r.transactions_per_active_user == null ? "–" : r.transactions_per_active_user.toFixed(1)]), "lrrrrr"))) +
+      card("Share of each month's new users who transacted again", "Rows: users by the month of their first transaction. Every user transacts in their first month, so it is left out.",
+        chart("c-cohort", 380, "Heatmap of the share of each cohort active in each later month")) +
+      `<div class="card"><h2>Share still using the wallet, months after the first transaction</h2><p class="sub">Kaplan-Meier estimates. A user has left once two calendar months pass with no transaction and none follows.</p>` +
+        '<div class="row" id="surv-dim">' + Object.keys(SURV_GROUPS).map((d, i) => `<button class="act${i ? "" : " on"}" type="button" data-dim="${d}">${d}</button>`).join("") + "</div>" +
+        chart("c-surv", 300, "Survival curves by group") + '<div id="surv-table"></div></div>' +
+      '<div class="grid2">' +
+        card("What goes with leaving", "Risk ratios for the monthly chance of churning, against a man who came in organically and began with a P2P transfer; lines are 95% intervals. Associations, not causes.",
+          chart("c-churn", 280, "Risk ratios for churn")) +
+        card("Per 100 installs, by channel", "First transactions within 30 days, and users still active three months after theirs.",
+          chart("c-value", 280, "Grouped bars of users per 100 installs by channel")) +
+      "</div>" +
+      card("What people pay for", "Share of each month's transactions by type.",
+        table(["Month", "Transactions", ...Object.keys(D.usage[0]).filter(k => !["month", "label", "transactions"].includes(k))],
+          D.usage.map(r => [r.label, num(r.transactions), ...Object.keys(r).filter(k => !["month", "label", "transactions"].includes(k)).map(k => pc(r[k]))]), "lrrrrrr"));
+
+    plot("c-mau", [
+      { type: "bar", name: "Returning users", x: D.mau.map(r => r.label), y: D.mau.map(r => r.returning_users), marker: { color: C.s[0], line: { color: C.surface, width: 2 } }, hovertemplate: "%{y:,} returning<extra></extra>" },
+      { type: "bar", name: "In their first month", x: D.mau.map(r => r.label), y: D.mau.map(r => r.new_users), marker: { color: C.s[1], line: { color: C.surface, width: 2 }, cornerradius: 4 }, hovertemplate: "%{y:,} in their first month<extra></extra>" }],
+      { barmode: "stack", showlegend: true, hovermode: "x unified", bargap: 0.45, margin: { t: 30 } });
+
+    const coh = [...new Set(D.cohorts.map(r => r.cohort))].filter(cn => D.cohorts.some(r => r.cohort === cn && r.months_since >= 1));
+    const since = [...Array(11).keys()].map(i => i + 1);
+    const label = cn => D.cohorts.find(r => r.cohort === cn).label;
+    const z = coh.map(cn => since.map(sn => { const r = D.cohorts.find(x => x.cohort === cn && x.months_since === sn); return r ? r.share : null; }));
+    const ramp = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"];
+    const scale = (isDark() ? ramp.slice().reverse() : ramp).map((col, i, a) => [i / (a.length - 1), col]);
+    const lum = hex => { const v = parseInt(hex.slice(1), 16), ch = [v >> 16, (v >> 8) & 255, v & 255].map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]; };
+    const cellColour = v => { const pos = v * (scale.length - 1), i = Math.min(scale.length - 1, Math.round(pos)); return scale[i][1]; };
+    const notes = [];
+    z.forEach((row, i) => row.forEach((v, j) => { if (v != null) notes.push({ x: since[j], y: label(coh[i]), text: pc(v, 0), showarrow: false, font: { size: 10, color: lum(cellColour(v)) > 0.35 ? "#0b0b0b" : "#ffffff" } }); }));
+    plot("c-cohort", [{ type: "heatmap", x: since, y: coh.map(label), z, zmin: 0, zmax: 1, colorscale: scale, xgap: 2, ygap: 2, showscale: false,
+      customdata: coh.map(cn => since.map(() => num(D.cohorts.find(r => r.cohort === cn).users))),
+      hovertemplate: "%{y} cohort (%{customdata} users), month %{x} after: %{z:.1%} transacted<extra></extra>" }],
+      { yaxis: { autorange: "reversed", gridcolor: "rgba(0,0,0,0)" }, xaxis: { title: { text: "months after the month of the first transaction" }, dtick: 1, gridcolor: "rgba(0,0,0,0)" }, annotations: notes });
+
+    const drawSurv = dim => {
+      const groups = SURV_GROUPS[dim], part = D.survival.filter(r => r.group_type === dim);
+      const traces = groups.map((g, i) => { const rows = part.filter(r => r.group === g);
+        return { type: "scatter", mode: "lines", name: `${g} (${num(rows[0].users)})`, x: rows.map(r => r.time), y: rows.map(r => r.survival), line: { color: C.s[i], width: 2, shape: "hv" },
+                 customdata: rows.map(r => [pc(r.ci_low, 0), pc(r.ci_high, 0)]), hovertemplate: `${g}: %{y:.0%} (95% CI %{customdata[0]} to %{customdata[1]})<extra></extra>` }; });
+      plot("c-surv", traces, { showlegend: true, hovermode: "x unified", margin: { t: 34 }, xaxis: { title: { text: "months after the month of the first transaction" }, dtick: 1 }, yaxis: { tickformat: ".0%", range: [0, 1.02] } });
+      const at = (g, mth) => { const rows = part.filter(r => r.group === g && r.time <= mth); return rows[rows.length - 1]; };
+      $("surv-table").innerHTML = details("Table", table(["Group", "Users", "1 month", "3 months", "6 months", "9 months"],
+        groups.map(g => [esc(g), num(part.find(r => r.group === g).users), ...[1, 3, 6, 9].map(mth => { const r = at(g, mth); return `${pc(r.survival, 0)} <span class="note">(${pc(r.ci_low, 0)}–${pc(r.ci_high, 0)})</span>`; })]), "lrrrrr"));
+      document.querySelectorAll("#surv-dim button").forEach(b => b.classList.toggle("on", b.dataset.dim === dim));
+    };
+    document.querySelectorAll("#surv-dim button").forEach(b => b.addEventListener("click", () => drawSurv(b.dataset.dim)));
+    drawSurv("First transaction");
+
+    const ch = D.churn.filter(r => r.term !== "Intercept" && !r.term.startsWith("Month"));
+    plot("c-churn", [dots(ch.map(r => r.term.replace("First: ", "First: ")), ch.map(r => r.risk_ratio), ch.map(r => r.ci_low), ch.map(r => r.ci_high), C.s[0],
+      ch.map(r => `<b>${r.term}</b><br>risk ratio ${r.risk_ratio.toFixed(2)} (95% CI ${r.ci_low.toFixed(2)} to ${r.ci_high.toFixed(2)})<br>p ${pv(r.p_value)}`))],
+      { yaxis: { autorange: "reversed" }, shapes: [vline(1, C.muted)] });
+    const v = D.value;
+    plot("c-value", [
+      { type: "bar", orientation: "h", name: "First transaction within 30 days", y: v.map(r => r.channel), x: v.map(r => 100 * r.activated), marker: { color: C.s[0], cornerradius: 4 },
+        text: v.map(r => (100 * r.activated).toFixed(0)), textposition: "outside", cliponaxis: false, textfont: { color: C.ink }, hovertemplate: "%{y}: %{x:.1f} per 100 installs<extra>first transaction</extra>" },
+      { type: "bar", orientation: "h", name: "Still using it 3 months after", y: v.map(r => r.channel), x: v.map(r => r.per_100), marker: { color: C.s[1], cornerradius: 4 },
+        text: v.map(r => r.per_100.toFixed(0)), textposition: "outside", cliponaxis: false, textfont: { color: C.ink },
+        customdata: v.map(r => [r.per_100_low.toFixed(1), r.per_100_high.toFixed(1)]), hovertemplate: "%{y}: %{x:.1f} per 100 installs (95% CI %{customdata[0]} to %{customdata[1]})<extra>still using</extra>" }],
+      { barmode: "group", showlegend: true, yaxis: { autorange: "reversed" }, xaxis: { range: [0, 68] }, bargap: 0.35, bargroupgap: 0.1, margin: { t: 58 } });
+  };
+
+  // ================================================================= Experiment 1
+  renderers.exp1 = () => {
+    const e = S.exp1, steps = D.exp1.filter(r => r.role !== "guardrail"), fraud = D.exp1.find(r => r.key === "fraud");
+    $("exp1").innerHTML =
+      '<div class="kpis">' +
+        kpi("Installs in the test", num(e.installs), `${num(e.treatment)} treatment, ${num(e.control)} control, 1 Sep to 31 Oct`) +
+        kpi("Sample-ratio check", "p = " + pv(e.srm_p), e.srm_p >= 0.01 ? "the split worked" : "the split looks broken") +
+        kpi("Smallest lift it could detect", e.mde == null ? "–" : (e.mde * 100).toFixed(1) + " pts", `${(D.power * 100).toFixed(0)}% power, 5% level, ${pc(e.baseline)} baseline`) +
+        kpi("Decision", esc(e.decision.replace(/^./, ch => ch.toUpperCase())), "primary metric and guardrail together") +
+      "</div>" +
+      `<div class="callout">${esc(T.exp1)}</div>` +
+      '<div class="grid2">' +
+        card("Treatment minus control at each step", "Reached within 30 days of install, in percentage points; lines are 95% intervals.", chart("c-exp1", 240, "Effect of the simpler CNIC check at each step")) +
+        card("The fraud guardrail", esc(T.fraud), chart("c-exp1-fraud", 180, "Rise in the fraud-flag rate with the margin")) +
+      "</div>" +
+      card("Where the effect differs", `${esc(T.exp1_gender)} Each row: CNIC verification among those who registered; filled dots are significant after Holm's correction over all ${D.exp1Seg.length} rows.`,
+        chart("c-exp1-seg", 360, "Effect on the CNIC step by segment") +
+        details("Interaction tests (log-odds scale, Holm-corrected over the three)", table(["Dimension", "Terms", "Chi-square", "p", "Holm p"],
+          D.exp1Int.map(r => [esc(r.dimension), r.terms, r.chi2.toFixed(2), pv(r.p_value), pv(r.p_holm)]), "lrrrr") +
+          table(["Gender model term", "Log-odds", "95% CI", "p"], D.exp1Model.map(r => [esc(r.term), signed(r.coef), `${signed(r.ci_low)} to ${signed(r.ci_high)}`, pv(r.p_value)]), "lrrr")) +
+        details("Table: every segment", table(["Segment", "Control", "Treatment", "Difference, points (95% CI)", "Holm p"],
+          D.exp1Seg.map(r => [`${esc(r.dimension)}: ${esc(r.segment)}`, pc(r.p0), pc(r.p1), `${pts(r.diff)} (${pts(r.ci_low)} to ${pts(r.ci_high)})`, pv(r.p_holm)]), "lrrrr"))) +
+      card("Every metric", "", table(["Metric", "Role", "Control", "Treatment", "Difference, points (95% CI)", "p"],
+        D.exp1.map(r => [esc(r.metric), esc(r.role), pc(r.p0, 2), pc(r.p1, 2), `${pts(r.diff, 2)} (${pts(r.ci_low, 2)} to ${pts(r.ci_high, 2)})`, pv(r.p_value)]), "llrrrr"));
+
+    const lab = steps.map(r => r.metric.replace(" within 30 days", ""));
+    plot("c-exp1", [dots(lab, steps.map(r => 100 * r.diff), steps.map(r => 100 * r.ci_low), steps.map(r => 100 * r.ci_high), C.s[0],
+      steps.map(r => `<b>${r.metric}</b><br>control ${pc(r.p0)}, treatment ${pc(r.p1)}<br>${pts(r.diff)} points (95% CI ${pts(r.ci_low)} to ${pts(r.ci_high)}), p ${pv(r.p_value)}`))],
+      { yaxis: { autorange: "reversed" }, xaxis: { ticksuffix: " pts", title: { text: "percentage points" } }, shapes: [vline(0, C.muted)] });
+    plot("c-exp1-fraud", [dots(["Fraud flags"], [100 * fraud.diff], [100 * fraud.ci_low], [100 * fraud.ci_high], C.s[0],
+      [`control ${pc(fraud.p0, 2)}, treatment ${pc(fraud.p1, 2)}<br>${pts(fraud.diff, 2)} points (95% CI ${pts(fraud.ci_low, 2)} to ${pts(fraud.ci_high, 2)})`]),
+      { type: "scatter", mode: "markers", y: ["Fraud flags"], x: [100 * e.fraud_upper], marker: { symbol: "line-ns-open", size: 22, color: C.ink, line: { width: 2 } },
+        hovertext: [`one-sided 95% bound ${pts(e.fraud_upper, 2)} points`], hoverinfo: "text" }],
+      { xaxis: { ticksuffix: " pts", range: [-0.3, Math.max(0.9, 100 * fraud.ci_high + 0.1)] }, yaxis: { showticklabels: false }, margin: { t: 26, l: 10 },
+        shapes: [vline(0, C.muted), vline(100 * e.fraud_margin, C.ink2, "dot")],
+        annotations: [{ x: 100 * e.fraud_margin, yref: "paper", y: 1, yanchor: "bottom", text: "margin " + pts(e.fraud_margin, 1), showarrow: false, font: { size: 11, color: C.ink2 } }] });
+    const seg = D.exp1Seg, sig = seg.map(r => r.p_holm < D.alpha);
+    plot("c-exp1-seg", [dots(seg.map(r => `${r.dimension}: ${r.segment}`), seg.map(r => 100 * r.diff), seg.map(r => 100 * r.ci_low), seg.map(r => 100 * r.ci_high), C.s[0],
+      seg.map(r => `<b>${r.dimension}: ${r.segment}</b><br>control ${pc(r.p0)}, treatment ${pc(r.p1)} verified<br>${pts(r.diff)} points (95% CI ${pts(r.ci_low)} to ${pts(r.ci_high)}), Holm p ${pv(r.p_holm)}`),
+      { marker: { size: 10, color: sig.map(s => s ? C.s[0] : C.surface), line: { color: C.s[0], width: 2 } } })],
+      { yaxis: { autorange: "reversed" }, xaxis: { ticksuffix: " pts", title: { text: "percentage points" } }, shapes: [vline(0, C.muted)] });
+  };
+
+  // ================================================================= Experiment 2
+  renderers.exp2 = () => {
+    const e = S.exp2, rows = D.exp2.filter(r => r.method !== "difference in shares");
+    const label = ["October bill payments, raw", "October bill payments, CUPED", "October non-bill transactions (guardrail)", "September bill payments, before the split (check)"];
+    $("exp2").innerHTML =
+      '<div class="kpis">' +
+        kpi("Users in the test", num(e.users), `${num(e.treatment)} treatment, ${num(e.control)} control, split 1 October`) +
+        kpi("Sample-ratio check", "p = " + pv(e.srm_p), e.srm_p >= 0.01 ? "the split worked" : "the split looks broken") +
+        kpi("CUPED variance cut", pc(e.variance_reduction, 0), `September and October correlate at ${e.correlation.toFixed(2)}`) +
+        kpi("Worth this many times the users", e.equivalent_sample_factor.toFixed(2) + "×", "the same precision without CUPED") +
+      "</div>" +
+      `<div class="callout">${esc(T.exp2)}</div>` +
+      card("Treatment minus control, per user", "Lines are 95% intervals (Welch). The first two rows are the same effect, estimated without and with CUPED.",
+        chart("c-exp2", 240, "Effects of the bill-payment reminder")) +
+      card("Every metric", "", table(["Metric", "Method", "Role", "Control", "Treatment", "Difference (95% CI)", "p"],
+        D.exp2.map(r => { const share = r.method === "difference in shares", f = share ? (x => pc(x)) : (x => x.toFixed(3));
+          return [esc(r.metric), esc(r.method), esc(r.role), f(r.mean0), f(r.mean1), share ? `${pts(r.diff)} pts (${pts(r.ci_low)} to ${pts(r.ci_high)})` : `${signed(r.diff, 3)} (${signed(r.ci_low, 3)} to ${signed(r.ci_high, 3)})`, pv(r.p_value)]; }), "lllrrrr"));
+    plot("c-exp2", [dots(label, rows.map(r => r.diff), rows.map(r => r.ci_low), rows.map(r => r.ci_high), C.s[0],
+      rows.map((r, i) => `<b>${label[i]}</b><br>control ${r.mean0.toFixed(3)}, treatment ${r.mean1.toFixed(3)}<br>${signed(r.diff, 3)} (95% CI ${signed(r.ci_low, 3)} to ${signed(r.ci_high, 3)}), p ${pv(r.p_value)}`),
+      { marker: { size: 10, color: rows.map((r, i) => i < 2 ? C.s[0] : C.muted), line: { color: C.surface, width: 2 } } })],
+      { yaxis: { autorange: "reversed" }, xaxis: { title: { text: "transactions per user" } }, shapes: [vline(0, C.muted)] });
+  };
+
+  // ================================================================= Peeking and power
+  renderers.power = () => {
+    const k = S.peeking, e = S.exp1, perDay = e.installs / e.days;
+    $("power").innerHTML =
+      card("How often an A/A test 'finds' a winner, by how often the team checks it", esc(T.peeking),
+        chart("c-peek", 260, "False alarm rate by number of looks") +
+        details("Table", table(["Looks over " + k.days + " days", "False alarms"], D.peeking.map(r => [r.looks, pc(r.false_positive_rate)]), "rr"))) +
+      `<div class="card"><h2>Sample-size calculator</h2><p class="sub">For a test of a share between two equal arms (two-sided), with the same formula as the analysis. The defaults are experiment 1's.</p>` +
+        '<div class="calc">' +
+          `<label>Baseline rate (%)<input id="k-base" type="number" min="0.1" max="99.9" step="0.1" value="${(e.baseline * 100).toFixed(1)}"></label>` +
+          `<label>Lift to detect (percentage points)<input id="k-lift" type="number" min="0.01" max="50" step="0.01" value="${(e.mde * 100).toFixed(2)}"></label>` +
+          '<label>Significance level<select id="k-alpha"><option value="0.10">10%</option><option value="0.05" selected>5%</option><option value="0.01">1%</option></select></label>' +
+          '<label>Power<select id="k-power"><option value="0.8" selected>80%</option><option value="0.9">90%</option><option value="0.95">95%</option></select></label>' +
+          `<label>Users per arm you have<input id="k-n" type="number" min="10" step="10" value="${Math.round(e.per_arm)}"></label>` +
+        "</div>" +
+        '<p class="answer" id="k-out" aria-live="polite"></p></div>';
+    plot("c-peek", [{ type: "scatter", mode: "lines+markers+text", x: D.peeking.map(r => r.looks), y: D.peeking.map(r => r.false_positive_rate), line: { color: C.s[0], width: 2 },
+      marker: { size: 9, color: C.s[0], line: { color: C.surface, width: 2 } }, text: D.peeking.map(r => pc(r.false_positive_rate, 0)), textposition: "top center", textfont: { color: C.ink },
+      hovertemplate: "%{x} looks: %{y:.1%} false alarms<extra></extra>" }],
+      { xaxis: { type: "log", tickvals: D.peeking.map(r => r.looks), title: { text: "times the result is checked (stopping at the first p < 0.05)" } },
+        yaxis: { tickformat: ".0%", range: [0, Math.max(0.4, Math.max(...D.peeking.map(r => r.false_positive_rate)) + 0.06)] },
+        shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 0.05, y1: 0.05, line: { color: C.muted, width: 1 } }],
+        annotations: [{ xref: "paper", x: 1, y: 0.05, yanchor: "bottom", xanchor: "right", text: "5%: the promised rate", showarrow: false, font: { size: 11, color: C.ink2 } }] });
+    const update = () => {
+      const p0 = Number($("k-base").value) / 100, lift = Number($("k-lift").value) / 100, alpha = Number($("k-alpha").value), power = Number($("k-power").value), n = Number($("k-n").value);
+      const ok = p0 > 0 && p0 < 1 && lift > 0 && p0 + lift < 1 && n > 1;
+      if (!ok) { $("k-out").textContent = "Enter a baseline between 0 and 100%, a positive lift that keeps the rate under 100%, and a sample size."; return; }
+      const need = sampleSize(p0, p0 + lift, alpha, power), m = mde(p0, n, alpha, power);
+      $("k-out").innerHTML = `<b>${num(need)}</b> users per arm (${num(2 * need)} in all), about ${num(Math.ceil(2 * need / perDay))} days at experiment 1's ${num(perDay, 0)} installs a day. With ${num(n)} per arm, the smallest lift you can detect is <b>${(m * 100).toFixed(2)} points</b>.`;
+    };
+    ["k-base", "k-lift", "k-alpha", "k-power", "k-n"].forEach(id => $(id).addEventListener("input", update));
+    update();
+  };
+
+  // ================================================================= Checks
+  renderers.checks = () => {
+    const rec = D.recovery, groups = [...new Set(rec.map(r => r.group))];
+    const jitter = rows => { const order = rows.map((r, i) => [r.distance_se, i]).sort((a, b) => a[0] - b[0]); const out = new Array(rows.length); order.forEach(([, i], rank) => { out[i] = ((rank % 5) - 2) * 0.09; }); return out; };
+    $("checks").innerHTML =
+      card("Did the analysis find what was planted?", esc(T.checks) + " Each dot is one planted value: how far the estimate landed from it, in standard errors. Inside the shaded band, the 95% interval covered the truth.",
+        chart("c-recovery", 300, "Distance of each estimate from the planted truth") +
+        details("Table: every planted value", table(["Group", "Quantity", "Planted", "Estimate (95% CI)", "Covered", "Standard errors away"],
+          rec.map(r => [esc(r.group), esc(r.quantity), r.planted.toPrecision(4), `${r.estimate.toPrecision(4)} (${r.ci_low.toPrecision(4)} to ${r.ci_high.toPrecision(4)})`, r.covered ? "yes" : "<strong>no</strong>", signed(r.distance_se, 1)]), "llrrlr"))) +
+      card("The experiments on more simulated years", esc(T.repeats),
+        chart("c-repeats", 330, "Estimates from repeated simulated years") +
+        table(["Quantity", "Planted", "Average estimate", "Spread across years", "Average standard error", "Interval covered", "Found"],
+          D.repeatSummary.map(r => [esc(r.quantity), r.planted.toPrecision(3), r.estimate_mean.toPrecision(3), r.estimate_sd.toPrecision(2), r.se_mean.toPrecision(2), pc(r.coverage, 0), `${esc(r.flag)}: ${pc(r.flag_share, 0)}`]), "lrrrrrl")) +
+      card("The simulated app against the real figures", "Four settings were solved so the simulated app matches these. Everything else in it is an assumption.",
+        table(["Target", "Real", "Simulated", "Within tolerance", "Set by", "Source"],
+          D.calibration.map(r => { const f = r.target.includes("relative") ? (x => x.toFixed(3)) : (x => pc(x)); return [esc(r.target), f(r.real), f(r.simulated), r.within_tolerance ? "yes" : "<strong>no</strong>", esc(r.set_by), esc(r.source)]; }), "lrrlll"));
+    const band = { type: "rect", xref: "x", yref: "paper", x0: -1.96, x1: 1.96, y0: 0, y1: 1, fillcolor: C.wash, line: { width: 0 }, layer: "below" };
+    const traces = [true, false].map(covered => {
+      const xs = [], ys = [], tx = [];
+      groups.forEach((g, gi) => { const rows = rec.filter(r => r.group === g), jit = jitter(rows);
+        rows.forEach((r, i) => { if (r.covered === covered) { xs.push(r.distance_se); ys.push(groups.length - 1 - gi + jit[i]); tx.push(`<b>${esc(r.quantity)}</b><br>planted ${r.planted.toPrecision(4)}, estimate ${r.estimate.toPrecision(4)}<br>95% CI ${r.ci_low.toPrecision(4)} to ${r.ci_high.toPrecision(4)}`); } }); });
+      return { type: "scatter", mode: "markers", name: covered ? "Interval covered the truth" : "Interval missed it", x: xs, y: ys, hovertext: tx, hoverinfo: "text",
+               marker: { size: covered ? 8 : 10, color: covered ? C.s[0] : C.s[1], line: { color: C.surface, width: 1.5 } } };
+    });
+    plot("c-recovery", traces, { showlegend: true, margin: { t: 30 }, shapes: [band, vline(0, C.muted)],
+      xaxis: { range: [-4, 4], title: { text: "standard errors from the planted value" } },
+      yaxis: { tickvals: groups.map((g, i) => groups.length - 1 - i), ticktext: groups.map(g => `${g} (${rec.filter(r => r.group === g).length})`), range: [-0.6, groups.length - 0.4] } });
+    const keys = D.repeatSummary.map(r => r.key), mainLabel = { exp1_ate: "Effect on activation within 30 days", cnic_women: "Effect on the CNIC step for women",
+      cnic_men: "Effect on the CNIC step for men", extra_women: "Extra log-odds effect on the CNIC step for women", fraud_rise: "Rise in the fraud-flag rate",
+      exp2_raw: "Effect on bill payments per user", exp2_cuped: "Effect on bill payments per user, CUPED" };
+    const others = { x: [], y: [], t: [] }, mains = { x: [], y: [], t: [] };
+    keys.forEach((key, i) => {
+      const rows = D.repeats.filter(r => r.key === key), zs = rows.map(r => (r.estimate - r.planted) / r.se), yi = keys.length - 1 - i;
+      const order = zs.map((zv, j) => [zv, j]).sort((a, b) => a[0] - b[0]); const jit = new Array(zs.length); order.forEach(([, j], rank) => { jit[j] = ((rank % 3) - 1) * 0.12; });
+      rows.forEach((r, j) => { others.x.push(zs[j]); others.y.push(yi + jit[j]); others.t.push(`seed ${r.seed}: estimate ${r.estimate.toPrecision(3)}, planted ${r.planted.toPrecision(3)}`); });
+      const m = rec.find(r => r.quantity === mainLabel[key]);
+      if (m) { mains.x.push(m.distance_se); mains.y.push(yi); mains.t.push(`this project's year: estimate ${m.estimate.toPrecision(3)}, planted ${m.planted.toPrecision(3)}`); }
+    });
+    plot("c-repeats", [
+      { type: "scatter", mode: "markers", name: "Another simulated year", x: others.x, y: others.y, hovertext: others.t, hoverinfo: "text", marker: { size: 7, color: C.s[0], opacity: 0.85 } },
+      { type: "scatter", mode: "markers", name: "This project's year", x: mains.x, y: mains.y, hovertext: mains.t, hoverinfo: "text", marker: { size: 11, symbol: "diamond", color: C.s[1], line: { color: C.surface, width: 1.5 } } }],
+      { showlegend: true, margin: { t: 30 }, shapes: [band, vline(0, C.muted)], xaxis: { range: [-4, 4], title: { text: "standard errors from the planted value" } },
+        yaxis: { tickvals: keys.map((k2, i) => keys.length - 1 - i), ticktext: D.repeatSummary.map(r => r.quantity.replace(/^Experiment (\d): /, "Exp. $1: ")), range: [-0.6, keys.length - 0.4] } });
+  };
+
+  // ================================================================= Method and data
+  renderers.method = () => {
+    $("method").innerHTML =
+      card("What is real and what is simulated", "",
+        table(["", "Real (State Bank, World Bank)", "Planted or simulated"], [
+          ["The users", "none: no public data of this kind exists", `${num(S.data.installs)} installs in 2025, their sign-up steps and every month's transactions`],
+          ["Who they are", "women's share of accounts, the province mix", "acquisition channels and their mix"],
+          ["The funnel", "how much less often women than men end with an account (Findex 2024)", "every other step effect, and how long each step takes"],
+          ["After the first transaction", "the active share of accounts more than six months old", "what drives churn, how often people transact, what they pay for"],
+          ["The experiments", "none", "both changes and their effects, the fraud guardrail"]], "lll") +
+        `<p class="note">The State Bank counts an account as active if it was opened or used in the last 180 days, so new accounts are all active; the calibration takes the last six months' growth in accounts out of both counts. Full detail: <a href="${D.links.simulation}">the simulation note</a>.</p>`) +
+      card("Definitions", "", '<ul class="tight">' + [
+          `<strong>Reaching a step</strong> means doing it within ${D.window} days of install; funnel shares use installs up to 1 December, so every install had the full ${D.window} days.`,
+          "<strong>Active in a month</strong>: at least one transaction in that calendar month.",
+          "<strong>Churned</strong>: two calendar months in a row with no transaction, and none after; the month after the last transaction is when the user left. It can be seen up to November.",
+          "<strong>Survival</strong> is counted in months from the month of the first transaction (Kaplan-Meier)."].map(x => `<li>${x}</li>`).join("") + "</ul>") +
+      card("Methods", "", '<ul class="tight">' + [
+          "Shares with Wilson intervals; differences in shares with Wald intervals and pooled z-tests; means with Welch's test.",
+          "Where the gender gap opens: the step ratios multiply to the overall ratio, so each step's share is its share of the log ratio.",
+          "Step models: logistic regressions of each step given the one before, fitted on installs before the experiments.",
+          "Churn drivers: a Poisson model of each user-month's churn with errors clustered by user, giving risk ratios.",
+          "Experiments: a sample-ratio check, the primary metric, a non-inferiority guardrail, segment effects with Holm's correction, interaction tests on the log-odds scale, and CUPED for experiment 2.",
+          "Peeking: simulated A/A tests checked daily, and a constant boundary that keeps false alarms at 5%.",
+          "Checks: every estimate against its planted value, and the experiments repeated on 20 more simulated years."].map(x => `<li>${x}</li>`).join("") + "</ul>" +
+        `<p>The full method: <a href="${D.links.method}">methodology</a> · the decisions: <a href="${D.links.memo}">memo</a> · a step-by-step walk through the code: <a href="${D.links.notebook}">notebook</a>.</p>`) +
+      card("Limits", "", '<ul class="tight">' + [
+          "The users are simulated: a real app would differ in every effect size, and probably in which effects exist.",
+          "Four settings match four kinds of real figure; the State Bank does not publish funnels, churn or experiments.",
+          "The churn drivers are associations to a reader of the data, even though the simulation planted them as causes.",
+          "The experiments are clean by construction: no novelty effects, no interference between users, no logging bugs."].map(x => `<li>${esc(x)}</li>`).join("") + "</ul>");
+  };
+
+  // ---------------------------------------------------------------- start
+  applyTheme();
+  readColours();
+  window.walletFunnel = { D, qnorm, sampleSize, mde, show, rendered };       // a hook for checking the page against the Python results
+  const first = (location.hash || "").slice(1);
+  show(tabs.some(([t]) => t === first) ? first : "answer", true);
+})();
+</script>
+</body>
+</html>

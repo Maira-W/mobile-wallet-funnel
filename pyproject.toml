@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "walletfunnel"
+version = "1.0.0"
+description = "Mobile-wallet funnel: where do new users of a Pakistani wallet app drop out, who stays, and do product changes help? A simulation calibrated to State Bank and World Bank figures."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.13", "statsmodels>=0.14", "matplotlib>=3.9", "pdfplumber>=0.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "nbformat>=5.9"]
+notebook = ["nbformat>=5.9", "nbclient>=0.10", "ipykernel>=6.29"]
+
+[project.scripts]
+walletfunnel = "walletfunnel.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["walletfunnel*"]
+
+[tool.setuptools.package-data]
+walletfunnel = ["templates/*", "templates/docs/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]            # the package sits at the repository root, so plain `pytest` can import it without an install
+filterwarnings = ["ignore::FutureWarning", "ignore::RuntimeWarning", "ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 125
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B905"]
